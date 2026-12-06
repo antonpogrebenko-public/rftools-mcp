@@ -60,7 +60,7 @@ export const MAX_INLINE_BYTES = 5 * 1024 * 1024;
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 /** The allowance a caller has, in the words the service uses. */
-export const TIER_LIMITS = 'Free tier: 5 runs/month. Pro: 100/month. API tier: 10 000/month.';
+export const TIER_LIMITS = "Each plan's API calls a month, and the free plan's one-off welcome calls, are on https://rftools.io/pricing/.";
 
 /** A presigned result link lives this long; the status call mints a fresh one. */
 export const RESULT_URL_LIFETIME = '15 minutes';

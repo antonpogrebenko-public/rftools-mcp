@@ -27,10 +27,11 @@ test('401 is an authentication failure, not a quota one', async () => {
   assert.doesNotMatch(text, /Too many requests/);
 });
 
-test('402 is a quota failure with the allowances stated', async () => {
+test('402 is a quota failure that points at each plan\'s calls, typing none', async () => {
   const text = await submitAndCatch(() => errorResponse(402, 'Monthly allowance spent'));
-  assert.match(text, /allowance is spent/);
-  assert.match(text, /5 runs\/month/);
+  assert.match(text, /API calls are used/);
+  assert.match(text, /rftools\.io\/pricing\//);
+  assert.doesNotMatch(text, /\d+ runs|\/month/);  // free-allowance D10: no typed plan numbers
 });
 
 test('429 carries the retry-after the service sent', async () => {

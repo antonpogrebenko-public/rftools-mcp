@@ -150,8 +150,8 @@ test('a 402 is a quota failure, described the way every other metered call descr
   const fetchImpl = solveRoute(() => errorResponse(402, 'Monthly allowance spent'));
   const out = await handleSolve(api(fetchImpl), ARGS);
   assert.equal(out.isError, true);
-  assert.match(textOf(out), /allowance is spent/);
-  assert.match(textOf(out), /5 runs\/month/);
+  assert.match(textOf(out), /API calls are used/);
+  assert.match(textOf(out), /rftools\.io\/pricing\//);
 });
 
 test('a 400 names the field the service refused', async () => {

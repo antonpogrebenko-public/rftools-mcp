@@ -103,8 +103,11 @@ export function describeApiError(err: ApiError): string {
       );
     case 'quota':
       return (
-        'The monthly simulation allowance is spent. Free: 5 runs/month, Pro: 100/month, API: 10 000/month. ' +
-        'See https://rftools.io/dashboard.' +
+        // No plan's numbers here: they are configuration on the service, and a
+        // typed copy goes stale (openspec free-allowance, D10). The service's own
+        // message, below, names this account's calls and when they reset.
+        "This account's API calls are used. See https://rftools.io/pricing/ for each plan's calls. " +
+        'Usage: https://rftools.io/dashboard.' +
         (detail ? `\nService said: ${detail}` : '')
       );
     case 'rate_limited':

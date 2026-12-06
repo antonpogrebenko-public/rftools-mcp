@@ -39,8 +39,8 @@ test('the response states the free limits when there is no key', async () => {
   const deps = makeTestDeps({ fetchImpl, apiKey: '' });
   const text = textOf(await runAndWait(deps, 'pdn_impedance', {}, { waitSeconds: 30 }));
   assert.match(text, /free lane/);
-  assert.match(text, /5 runs\/month/);
-  assert.match(text, /100\/month/);
+  assert.match(text, /rftools\.io\/pricing\//);
+  assert.doesNotMatch(text, /\d+ runs\/month/);  // free-allowance D10
   // The result is still there, after the note.
   const body = JSON.parse(text.slice(text.indexOf('{')));
   assert.equal(body.jobId, 'free-1');
@@ -76,7 +76,7 @@ test('the note names the bounds the contract puts on the free lane', () => {
 test('list_simulation_tools states the counts, the limits and the lifetimes from the contract', () => {
   const listed = JSON.parse(textOf(handleListTools()));
   assert.equal(listed.count, JOB_TYPES.length);
-  assert.match(listed.tiers, /5 runs\/month/);
+  assert.match(listed.tiers, /rftools\.io\/pricing\//);
   assert.match(listed.keyless, /free lane/);
   assert.match(listed.resultLifetime, /15 minutes/);
   assert.equal(listed.dedupWindowSeconds, 60);

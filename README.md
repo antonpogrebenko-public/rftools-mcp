@@ -98,6 +98,10 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.12.1
+
+- **The allowance message names no plan's numbers.** A spent allowance used to say "Free: 5 runs/month, Pro: 100/month, API: 10 000/month", which counted API calls as runs and would go stale whenever a plan changed. It now points at https://rftools.io/pricing/ for each plan's calls, and the service's own message still gives this account's figures and reset date. `list_simulation_tools` states the plans the same way. The free plan also gains one-off welcome calls on a key's first use, which the service reports.
+
 ### What changed in 2.12.0
 
 Three tools say what drives the spread of their results.
