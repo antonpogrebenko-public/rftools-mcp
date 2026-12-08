@@ -17,6 +17,17 @@
     "sweep_stop_after_start"
   ],
   "jobTypes": {
+    "antenna_3d": {
+      "slug": "3d-antenna-solver",
+      "title": "3D Antenna Solver",
+      "tiers": [
+        "free",
+        "pro",
+        "api"
+      ],
+      "timeoutSeconds": 15600,
+      "files": false
+    },
     "antenna_sim": {
       "slug": "antenna-sim",
       "title": "Wire Antenna Simulator (NEC-2)",

@@ -94,9 +94,16 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ## Tools
 
-25 tools: six for calculators, one `simulate_*` tool for each of the 14 job
+26 tools: six for calculators, one `simulate_*` tool for each of the 15 job
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
+
+### What changed in 2.13.0
+
+- **`simulate_3d_antenna_solver`, a new tool** (rftools 3D Antenna Solver): a full 3D FDTD field solve of a printed inverted-F antenna on its board, in the shape of TI's DN007, or of a pyramidal horn fed by a rectangular waveguide. `solveMode: "estimate"`, the default on every tier, returns closed-form starting dimensions, or a horn's model gain and beamwidths, without a field solve. `"solve"` (paid keys) runs one solve at the verification mesh and returns S11 and input impedance across the sweep, the resonance and band edges, gain and the pattern cuts, the mesh, and the published error of the template it solved. Each template's error is measured against a published measurement of the same antenna.
+- **Lengths go in `dimensions`**, by the names an estimate's result lists under `dimensions`; an unknown name, or a length outside its template's bounds, is refused with the accepted range. `template: "patch"` and `"ifa_simple"` are in the schema and refused until their accuracy has been measured, with the reason.
+- **A horn too large for the paid lane runs only on the GPU lane**, paid from GPU reward credits. Without them it is refused, and the refusal says why.
+- **The tool list's budget is 110,000 bytes** (was 100,000); the list is 103,171 bytes with the new tool.
 
 ### What changed in 2.12.1
 
@@ -570,10 +577,11 @@ Server-side jobs that are too heavy for in-browser computation. Each of the 14 j
 
 Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an anonymous upload, so this server refuses it first — locally, before the file is read and before any request is made — and says which variable to set rather than passing back a bare 401. The uploaded object is recorded against the key's account, and only that account may submit it.
 
-#### The 14 job types
+#### The 15 job types
 
 | Tool | `jobType` | What it does | Files | Time budget | Paid-only / free-lane bound |
 |------|-----------|--------------|-------|------------:|------------------------------|
+| `simulate_3d_antenna_solver` | `antenna_3d` | 3D Antenna Solver | — | 15600 s | `solveMode: solve` |
 | `simulate_antenna_sim` | `antenna_sim` | Wire Antenna Simulator (NEC-2) | — | 1200 s | `solveMode: optimize` |
 | `simulate_emi_radiated` | `emi_radiated` | EMI Radiated Emissions Estimator | — | 240 s | — |
 | `simulate_eye_diagram` | `eye_diagram` | Eye Diagram from S-Parameters | 1 × `.s2p` `.s4p` | 120 s | — |

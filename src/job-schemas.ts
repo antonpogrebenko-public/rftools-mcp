@@ -17,6 +17,7 @@
 // ships only dist/mcp-server.cjs, so the bundle has to be self-contained.
 
 import indexJson from '../vendor/shared/job-schemas/index.json' with { type: 'json' };
+import antenna3d from '../vendor/shared/job-schemas/antenna_3d.json' with { type: 'json' };
 import antennaSim from '../vendor/shared/job-schemas/antenna_sim.json' with { type: 'json' };
 import emiRadiated from '../vendor/shared/job-schemas/emi_radiated.json' with { type: 'json' };
 import eyeDiagram from '../vendor/shared/job-schemas/eye_diagram.json' with { type: 'json' };
@@ -88,6 +89,7 @@ export interface JobIndexEntry {
 }
 
 const RAW_SCHEMAS = [
+  antenna3d,
   antennaSim,
   emiRadiated,
   eyeDiagram,

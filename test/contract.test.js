@@ -306,6 +306,31 @@ test('the field solver refuses an unknown key before any request; a stack-up sea
   }
 });
 
+test('the 3D antenna solver refuses a length outside dimensions and a dimensions that is not an object, before any request', async () => {
+  const harness = await connectedServer({ apiKey: '', api: undefined });
+  try {
+    const loose = await harness.client.callTool({
+      name: 'simulate_3d_antenna_solver',
+      arguments: { template: 'ifa', armLength: 20 },
+    });
+    assert.equal(loose.isError, true);
+    assert.ok(textOf(loose).includes('armLength'), textOf(loose));
+    const flat = await harness.client.callTool({
+      name: 'simulate_3d_antenna_solver',
+      arguments: { template: 'ifa', dimensions: 'armLength=20' },
+    });
+    assert.equal(flat.isError, true);
+    assert.ok(textOf(flat).includes('dimensions'), textOf(flat));
+    // The lengths go by the names an estimate's result lists in its dimensions.
+    const horn = validateParams(JOB_SCHEMAS.antenna_3d, {
+      template: 'horn', solveMode: 'estimate', waveguide: 'WR-90', dimensions: { apertureWidth: 100 },
+    });
+    assert.equal(horn.ok, true, (horn.problems || []).join('\n'));
+  } finally {
+    await harness.close();
+  }
+});
+
 test('every published count comes from the index', async () => {
   const harness = await connectedServer({ apiKey: '' });
   try {

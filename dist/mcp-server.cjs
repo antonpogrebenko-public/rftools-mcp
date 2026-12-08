@@ -18452,6 +18452,7 @@ var hornAntenna = {
     curve: { x: "apertureWidth", y: "gain", range: [10, 500], scale: "log" }
   },
   relatedCalculators: ["parabolic-dish-antenna", "eirp-calculator", "antenna-beamwidth", "yagi-antenna", "dipole-antenna"],
+  relatedTools: ["3d-antenna-solver"],
   relatedBlogPosts: ["yagi-antenna-simulation-2m-band"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" }
@@ -56393,7 +56394,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.12.1",
+  version: "2.13.0",
   mcpName: "io.github.antonpogrebenko-public/rftools",
   type: "module",
   description: "MCP server for rftools.io — 257 RF & electronics calculators for AI agents via the MCP",
@@ -57069,7 +57070,7 @@ async function handleSolve(api, args) {
 
 // ../rftools-mcp/src/tool-copy.ts
 var DESCRIPTION_MAX_CHARS = 1700;
-var LISTING_BUDGET_BYTES = 1e5;
+var LISTING_BUDGET_BYTES = 11e4;
 var TOOL_NAME_MAX_CHARS = 64;
 var PART_LABELS = { inputs: "Inputs:", example: "Example:", returns: "Returns:" };
 function composeDescription(copy) {
@@ -57469,6 +57470,17 @@ var job_schemas_default = {
     "sweep_stop_after_start"
   ],
   jobTypes: {
+    antenna_3d: {
+      slug: "3d-antenna-solver",
+      title: "3D Antenna Solver",
+      tiers: [
+        "free",
+        "pro",
+        "api"
+      ],
+      timeoutSeconds: 15600,
+      files: false
+    },
     antenna_sim: {
       slug: "antenna-sim",
       title: "Wire Antenna Simulator (NEC-2)",
@@ -57622,6 +57634,230 @@ var job_schemas_default = {
       ],
       timeoutSeconds: 120,
       files: true
+    }
+  }
+};
+
+// ../rftools-mcp/vendor/shared/job-schemas/antenna_3d.json
+var antenna_3d_default = {
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  $generated: "GENERATED FILE — do not edit. Source of truth is frontend/src/lib/tools/registry.ts; regenerate with cd frontend && npx tsx --tsconfig tsconfig.json ../scripts/sync_job_schemas.ts",
+  "x-jobType": "antenna_3d",
+  "x-slug": "3d-antenna-solver",
+  "x-title": "3D Antenna Solver",
+  "x-formulaRef": "TI DN007 (SWRU120D), 2.4-GHz Inverted F Antenna, the measured IFA the tool is held to",
+  "x-checks": [
+    "sweep_stop_after_start"
+  ],
+  type: "object",
+  additionalProperties: false,
+  required: [],
+  properties: {
+    template: {
+      type: "string",
+      enum: [
+        "ifa",
+        "ifa_simple",
+        "patch",
+        "horn"
+      ],
+      default: "ifa",
+      "x-label": "Template",
+      "x-tooltip": "IFA: a printed inverted-F antenna at a ground-plane edge, in the shape of TI DN007. Simple IFA: a straight arm, a short leg and a feed leg. Patch: an inset-fed rectangular patch over a full ground. Horn: a pyramidal horn fed by a rectangular waveguide, in air. A template is offered once its own accuracy has been measured."
+    },
+    solveMode: {
+      type: "string",
+      enum: [
+        "estimate",
+        "solve"
+      ],
+      default: "estimate",
+      "x-label": "Solve Mode",
+      "x-tooltip": "Estimate: closed-form starting dimensions, a starting point and not a field solve. Solve (Pro and API): one 3D FDTD solve at the verification mesh, with S11, input impedance, efficiency, gain and the pattern.",
+      "x-paidOnly": [
+        "solve"
+      ]
+    },
+    dimensions: {
+      type: "object",
+      "x-label": "Dimensions",
+      "x-hidden": true,
+      "x-tooltip": "The template's lengths in mm, under the names an estimate's result lists in its dimensions; each must be within its bounds, and any left out take the template's default."
+    },
+    waveguide: {
+      type: "string",
+      enum: [
+        "WR-430",
+        "WR-340",
+        "WR-284",
+        "WR-229",
+        "WR-187",
+        "WR-159",
+        "WR-137",
+        "WR-112",
+        "WR-90",
+        "WR-75",
+        "WR-62",
+        "WR-51",
+        "WR-42",
+        "WR-34",
+        "WR-28"
+      ],
+      "x-label": "Waveguide",
+      "x-tooltip": "The horn's feed guide (EIA WR sizes). Left out, the horn template's default, WR-90.",
+      "x-showWhen": {
+        key: "template",
+        value: "horn"
+      }
+    },
+    boardWidth: {
+      type: "number",
+      minimum: 10,
+      maximum: 150,
+      "x-label": "Board Width",
+      "x-unit": "mm",
+      "x-step": 0.1,
+      "x-tooltip": "The board's width along the ground edge (IFA) or across the feed (patch). Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple",
+          "patch"
+        ]
+      }
+    },
+    groundLength: {
+      type: "number",
+      minimum: 5,
+      maximum: 150,
+      "x-label": "Ground Length",
+      "x-unit": "mm",
+      "x-step": 0.1,
+      "x-tooltip": "IFA: the ground plane's length away from the antenna. Patch: the board's length along the feed line; the ground covers the whole bottom face. Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple",
+          "patch"
+        ]
+      }
+    },
+    antennaOffset: {
+      type: "number",
+      minimum: 0,
+      maximum: 140,
+      "x-label": "Antenna Offset",
+      "x-unit": "mm",
+      "x-step": 0.1,
+      "x-tooltip": "IFA only: the antenna's left end from the board's left edge. Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple"
+        ]
+      }
+    },
+    substrateHeight: {
+      type: "number",
+      minimum: 0.2,
+      maximum: 3.2,
+      "x-label": "Substrate Thickness",
+      "x-unit": "mm",
+      "x-step": 0.01,
+      "x-tooltip": "IFA default 1.112 mm (the DN007 board); patch default 1.6 mm. Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple",
+          "patch"
+        ]
+      }
+    },
+    er: {
+      type: "number",
+      minimum: 1,
+      maximum: 12,
+      "x-label": "Dielectric Constant",
+      "x-dimensionless": true,
+      "x-step": 0.01,
+      "x-tooltip": "IFA default 4.5; patch default 4.4. Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple",
+          "patch"
+        ]
+      }
+    },
+    tanD: {
+      type: "number",
+      minimum: 0,
+      maximum: 0.05,
+      "x-label": "Loss Tangent",
+      "x-dimensionless": true,
+      "x-step": 1e-3,
+      "x-tooltip": "Blank takes the template's default.",
+      "x-showWhen": {
+        key: "template",
+        value: [
+          "ifa",
+          "ifa_simple",
+          "patch"
+        ]
+      }
+    },
+    copperThickness: {
+      type: "number",
+      minimum: 5e-3,
+      maximum: 0.105,
+      "x-label": "Copper Thickness",
+      "x-unit": "mm",
+      "x-hidden": true,
+      "x-step": 5e-3,
+      "x-tooltip": "0.035 mm is 1 oz copper. Blank takes the template's default."
+    },
+    bandLow: {
+      type: "number",
+      minimum: 0.1,
+      maximum: 40,
+      "x-label": "Band Low",
+      "x-unit": "GHz",
+      "x-step": 1e-3,
+      "x-tooltip": "Left out, the template's own band: 2.4-2.4835 GHz for the printed templates, 9-11 GHz for the horn."
+    },
+    bandHigh: {
+      type: "number",
+      minimum: 0.1,
+      maximum: 40,
+      "x-label": "Band High",
+      "x-unit": "GHz",
+      "x-step": 1e-3,
+      "x-tooltip": "Left out, the template's own band: 2.4-2.4835 GHz for the printed templates, 9-11 GHz for the horn."
+    },
+    targetReturnLoss: {
+      type: "number",
+      minimum: 3,
+      maximum: 40,
+      default: 10,
+      "x-label": "Target Return Loss",
+      "x-unit": "dB",
+      "x-step": 0.5,
+      "x-tooltip": "The return loss the band must reach: 10 dB is |S11| at or below -10 dB."
+    },
+    referenceImpedance: {
+      type: "number",
+      minimum: 10,
+      maximum: 200,
+      default: 50,
+      "x-label": "Reference Impedance",
+      "x-unit": "Ω",
+      "x-hidden": true,
+      "x-tooltip": "The impedance S11 is computed against; 50 Ω unless the feed is not."
     }
   }
 };
@@ -60113,6 +60349,7 @@ var sparam_pipeline_default = {
 
 // ../rftools-mcp/src/job-schemas.ts
 var RAW_SCHEMAS = [
+  antenna_3d_default,
   antenna_sim_default,
   emi_radiated_default,
   eye_diagram_default,
@@ -62875,6 +63112,21 @@ function summariseResult(payload, opts = {}) {
 var agent_copy_default = {
   $generated: "GENERATED FILE — do not edit. Source of truth is frontend/src/lib/tools/registry.ts; regenerate with cd frontend && npx tsx --tsconfig tsconfig.json ../scripts/sync_job_schemas.ts",
   jobTypes: {
+    antenna_3d: {
+      slug: "3d-antenna-solver",
+      title: "3D Antenna Solver",
+      question: "Solve a printed inverted-F antenna on its board, or a pyramidal waveguide-fed horn, in a full 3D FDTD field solve: S11 and input impedance across the band, gain and the radiation pattern, each held to a published measurement of the same antenna.",
+      description: "Solve a printed inverted-F antenna on its board, or a pyramidal waveguide-fed horn, in a full 3D FDTD field solve: S11 and input impedance across the band, gain and the radiation pattern, each held to a published measurement of the same antenna.",
+      returns: "From an estimate, starting dimensions, or a horn's model gain and beamwidths; from a solve, S11 and input impedance across the sweep, the resonance and band edges, gain and the pattern cuts, the mesh, cells and timesteps, whether the record settled, the engine, and the published error of the template solved.",
+      example: {
+        source: "preset",
+        label: "DN007 inverted-F, 2.4 GHz",
+        arguments: {
+          template: "ifa",
+          solveMode: "estimate"
+        }
+      }
+    },
     antenna_sim: {
       slug: "antenna-sim",
       title: "Wire Antenna Simulator (NEC-2)",
@@ -63772,7 +64024,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.12.1"
+    version: "2.13.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });

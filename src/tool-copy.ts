@@ -30,9 +30,11 @@ export const DESCRIPTION_MAX_CHARS = 1700;
  * diff, not something that happens by accident. Raised from 90,000 at 2.10.0
  * (founder, 2026-11-11): simulate_impedance_field_solver needs about 5.8 KB to
  * spell out a cross-section's layers, conductors, mask and roughness, and the
- * list reached 92,656 bytes. The new figure leaves room for one more such tool.
+ * list reached 92,656 bytes. Raised to 110,000 at 2.13.0 (founder, 2026-12-08):
+ * simulate_3d_antenna_solver adds 6,095 bytes and the list reached 103,171; the
+ * rest is room for that tool's tuning settings.
  */
-export const LISTING_BUDGET_BYTES = 100_000;
+export const LISTING_BUDGET_BYTES = 110_000;
 
 /** MCP's limit on a tool name (and the Claude directory's). */
 export const TOOL_NAME_MAX_CHARS = 64;

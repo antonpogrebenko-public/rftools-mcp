@@ -1,6 +1,21 @@
 {
   "$generated": "GENERATED FILE — do not edit. Source of truth is frontend/src/lib/tools/registry.ts; regenerate with cd frontend && npx tsx --tsconfig tsconfig.json ../scripts/sync_job_schemas.ts",
   "jobTypes": {
+    "antenna_3d": {
+      "slug": "3d-antenna-solver",
+      "title": "3D Antenna Solver",
+      "question": "Solve a printed inverted-F antenna on its board, or a pyramidal waveguide-fed horn, in a full 3D FDTD field solve: S11 and input impedance across the band, gain and the radiation pattern, each held to a published measurement of the same antenna.",
+      "description": "Solve a printed inverted-F antenna on its board, or a pyramidal waveguide-fed horn, in a full 3D FDTD field solve: S11 and input impedance across the band, gain and the radiation pattern, each held to a published measurement of the same antenna.",
+      "returns": "From an estimate, starting dimensions, or a horn's model gain and beamwidths; from a solve, S11 and input impedance across the sweep, the resonance and band edges, gain and the pattern cuts, the mesh, cells and timesteps, whether the record settled, the engine, and the published error of the template solved.",
+      "example": {
+        "source": "preset",
+        "label": "DN007 inverted-F, 2.4 GHz",
+        "arguments": {
+          "template": "ifa",
+          "solveMode": "estimate"
+        }
+      }
+    },
     "antenna_sim": {
       "slug": "antenna-sim",
       "title": "Wire Antenna Simulator (NEC-2)",
