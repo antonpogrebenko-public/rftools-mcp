@@ -889,12 +889,20 @@ var rfLinkBudget = {
       id: "ku-vsat-downlink",
       label: "Ku-band VSAT downlink",
       values: { txPower: 50, txGain: 32, txCableLoss: 1, frequency: 11700, distance: 38e3, rainFade: 3, atmosphericLoss: 0.5, pointingLoss: 0.5, rxGain: 41, rxCableLoss: 0.5, rxSensitivity: -96 }
+    },
+    {
+      // A 0.5 W beacon on a deployed monopole, heard at 10° elevation from a
+      // 500 km orbit (1930 km slant range) on a 13 dBi Yagi; the 2 dB of
+      // pointing loss stands for a tumbling spacecraft's polarisation loss.
+      id: "cubesat-437-leo",
+      label: "437 MHz CubeSat downlink, LEO",
+      values: { txPower: 27, txGain: -3, txCableLoss: 0, frequency: 437, distance: 1930, rainFade: 0, atmosphericLoss: 0, pointingLoss: 2, rxGain: 13, rxCableLoss: 2, rxSensitivity: -130 }
     }
   ],
   visualization: { type: "signal-chain" },
   relatedCalculators: ["db-converter", "vswr-return-loss", "eirp-calculator", "free-space-path-loss", "line-of-sight", "5g-nr-link-budget", "lora-link-budget", "ble-link-budget"],
   relatedTools: ["sat-link-budget", "rf-cascade"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide", "cubesat-uhf-link-budget-walkthrough", "rf-link-budget-explained"],
+  relatedBlogPosts: ["rf-link-budget-explained", "cubesat-uhf-link-budget-walkthrough"],
   verificationData: [
     {
       inputs: { txPower: 0, txGain: 0, txCableLoss: 0, frequency: 2400, distance: 1, rxGain: 0, rxCableLoss: 0, rxSensitivity: -100, rainFade: 0, atmosphericLoss: 0, pointingLoss: 0 },
@@ -1547,7 +1555,7 @@ var noiseFigureCascade = {
   visualization: { type: "none" },
   relatedCalculators: ["rf-link-budget", "db-converter", "intermodulation-distortion", "mixer-spur-calculator"],
   relatedTools: ["rf-cascade"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide", "impedance-matching-wideband-lna", "migrate-from-stk-cloud"],
+  relatedBlogPosts: ["rf-link-budget-explained", "impedance-matching-wideband-lna", "migrate-from-stk-cloud"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" }
   ],
@@ -8649,7 +8657,7 @@ var eirpCalculator = {
     "db-converter"
   ],
   relatedTools: ["sat-link-budget"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide", "cubesat-uhf-link-budget-walkthrough", "migrate-from-stk-cloud"],
+  relatedBlogPosts: ["rf-link-budget-explained", "cubesat-uhf-link-budget-walkthrough", "migrate-from-stk-cloud"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" },
     { type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 2400 } }
@@ -14789,7 +14797,7 @@ var freeSpacePathLoss = {
   visualization: { type: "none" },
   relatedCalculators: ["rf-link-budget", "eirp-calculator", "wavelength-frequency", "lora-link-budget", "ble-link-budget", "5g-nr-link-budget"],
   relatedTools: ["sat-link-budget"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide", "eirp-calculator", "python-rftools-library"],
+  relatedBlogPosts: ["free-space-path-loss-explained", "eirp-calculator", "python-rftools-library"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" },
     { type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 2400 } }
@@ -22547,7 +22555,7 @@ var loraLinkBudget = {
   },
   visualization: { type: "none" },
   relatedCalculators: ["ble-link-budget", "rf-link-budget", "link-margin", "free-space-path-loss", "ism-coexistence", "fresnel-zone"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide"],
+  relatedBlogPosts: ["rf-link-budget-explained"],
   liveWidgets: [{ type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 868 } }],
   validity: LORA_VALIDITY,
   assumptions: [
@@ -38485,7 +38493,7 @@ var fresnelZone = {
     curve: { x: "distance", y: "radiusM", range: [0.1, 50], scale: "log" }
   },
   relatedCalculators: ["free-space-path-loss", "rf-link-budget", "link-margin", "line-of-sight"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide"],
+  relatedBlogPosts: ["rf-link-budget-explained"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" },
     { type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 2400 } }
@@ -39128,7 +39136,7 @@ var linkMargin = {
   ],
   visualization: { type: "none" },
   relatedCalculators: ["free-space-path-loss", "rf-link-budget", "fresnel-zone", "5g-nr-link-budget", "lora-link-budget"],
-  relatedBlogPosts: ["rf-link-budget-calculator-guide", "cubesat-uhf-link-budget-walkthrough"],
+  relatedBlogPosts: ["rf-link-budget-explained", "cubesat-uhf-link-budget-walkthrough"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" },
     { type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 2400 } }
