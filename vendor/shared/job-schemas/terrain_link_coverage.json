@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$generated": "GENERATED FILE — do not edit. Source of truth is frontend/src/lib/tools/registry.ts; regenerate with cd frontend && npx tsx --tsconfig tsconfig.json ../scripts/sync_job_schemas.ts",
+  "x-jobType": "terrain_link_coverage",
+  "x-slug": "terrain-link-coverage",
+  "x-title": "Terrain Link & Coverage Planner",
+  "x-formulaRef": "NTIA ITM (Longley-Rice) v1.4, NTIA Institute for Telecommunication Sciences, Irregular Terrain Model, point-to-point mode",
+  "x-checks": [],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tx_lat_deg",
+    "tx_lon_deg",
+    "rx_lat_deg",
+    "rx_lon_deg"
+  ],
+  "properties": {
+    "solveMode": {
+      "type": "string",
+      "enum": [
+        "profile"
+      ],
+      "default": "profile",
+      "x-label": "Mode"
+    },
+    "tx_lat_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "x-label": "Transmitter latitude",
+      "x-unit": "°",
+      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+    },
+    "tx_lon_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "x-label": "Transmitter longitude",
+      "x-unit": "°",
+      "x-tooltip": "East positive, west negative."
+    },
+    "tx_height_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3000,
+      "default": 30,
+      "x-label": "Transmitter antenna height",
+      "x-unit": "m",
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+    },
+    "rx_lat_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "x-label": "Receiver latitude",
+      "x-unit": "°",
+      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+    },
+    "rx_lon_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "x-label": "Receiver longitude",
+      "x-unit": "°",
+      "x-tooltip": "East positive, west negative."
+    },
+    "rx_height_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3000,
+      "default": 10,
+      "x-label": "Receiver antenna height",
+      "x-unit": "m",
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+    },
+    "frequency_mhz": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 20000,
+      "default": 915,
+      "x-label": "Frequency",
+      "x-unit": "MHz",
+      "x-tooltip": "ITM (Longley-Rice) is defined from 20 MHz to 20 GHz."
+    },
+    "polarization": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "x-label": "Polarization"
+    },
+    "terrainResolution": {
+      "type": "string",
+      "enum": [
+        "3as",
+        "1as"
+      ],
+      "default": "3as",
+      "x-label": "Terrain resolution",
+      "x-paidOnly": [
+        "1as"
+      ]
+    },
+    "kFactor": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 10,
+      "default": 1.3333333333333333,
+      "x-label": "Effective earth factor k",
+      "x-dimensionless": true,
+      "x-step": 0.01,
+      "x-tooltip": "For the plotted earth bulge and the Fresnel clearance only. 4/3 is the standard atmosphere. ITM computes its own effective earth from the surface refractivity."
+    },
+    "climate": {
+      "type": "string",
+      "enum": [
+        "equatorial",
+        "continental_subtropical",
+        "maritime_subtropical",
+        "desert",
+        "continental_temperate",
+        "maritime_temperate_land",
+        "maritime_temperate_sea"
+      ],
+      "default": "continental_temperate",
+      "x-label": "Radio climate"
+    },
+    "refractivity_n": {
+      "type": "number",
+      "minimum": 250,
+      "maximum": 400,
+      "default": 301,
+      "x-label": "Sea-level refractivity",
+      "x-unit": "N-units",
+      "x-tooltip": "Refractivity reduced to sea level, N₀, as the ITU-R P.453 maps give it. 301 N-units is ITM's continental temperate value. ITM lowers it for the height of the terrain, so enter the sea-level value for a mountain site too."
+    },
+    "groundPermittivity": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 15,
+      "x-label": "Ground relative permittivity",
+      "x-dimensionless": true,
+      "x-tooltip": "15 for average ground, 80 for sea water."
+    },
+    "groundConductivity_spm": {
+      "type": "number",
+      "minimum": 0.00001,
+      "maximum": 100,
+      "default": 0.005,
+      "x-label": "Ground conductivity",
+      "x-unit": "S/m",
+      "x-tooltip": "0.005 S/m for average ground, 5 S/m for sea water."
+    },
+    "variability": {
+      "type": "string",
+      "enum": [
+        "broadcast",
+        "mobile",
+        "accidental",
+        "single_message"
+      ],
+      "default": "broadcast",
+      "x-label": "Variability mode"
+    },
+    "time_pct": {
+      "type": "number",
+      "default": 50,
+      "x-label": "Time percentage",
+      "x-unit": "%",
+      "x-tooltip": "The loss is not exceeded for this share of the time. Strictly between 0 and 100."
+    },
+    "location_pct": {
+      "type": "number",
+      "default": 50,
+      "x-label": "Location percentage",
+      "x-unit": "%",
+      "x-tooltip": "Strictly between 0 and 100."
+    },
+    "situation_pct": {
+      "type": "number",
+      "default": 50,
+      "x-label": "Situation percentage",
+      "x-unit": "%",
+      "x-tooltip": "ITM's confidence. Strictly between 0 and 100."
+    },
+    "txPower_dbm": {
+      "type": "number",
+      "minimum": -30,
+      "maximum": 90,
+      "x-label": "Transmit power",
+      "x-unit": "dBm",
+      "x-tooltip": "Optional. With a receiver threshold, the result adds the received power and the link margins."
+    },
+    "txGain_dbi": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 60,
+      "default": 0,
+      "x-label": "Transmit antenna gain",
+      "x-unit": "dBi"
+    },
+    "txLoss_db": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "default": 0,
+      "x-label": "Transmit feeder loss",
+      "x-unit": "dB"
+    },
+    "rxGain_dbi": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 60,
+      "default": 0,
+      "x-label": "Receive antenna gain",
+      "x-unit": "dBi"
+    },
+    "rxLoss_db": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "default": 0,
+      "x-label": "Receive feeder loss",
+      "x-unit": "dB"
+    },
+    "rxThreshold_dbm": {
+      "type": "number",
+      "minimum": -170,
+      "maximum": 0,
+      "x-label": "Receiver sensitivity",
+      "x-unit": "dBm",
+      "x-tooltip": "Optional. The received power the link needs."
+    },
+    "targetAvailability_pct": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 99.999,
+      "default": 99.9,
+      "x-label": "Target availability",
+      "x-unit": "%",
+      "x-step": 0.01,
+      "x-tooltip": "Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz."
+    }
+  }
+}

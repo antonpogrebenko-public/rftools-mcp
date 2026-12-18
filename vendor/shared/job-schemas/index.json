@@ -181,6 +181,17 @@
       ],
       "timeoutSeconds": 120,
       "files": true
+    },
+    "terrain_link_coverage": {
+      "slug": "terrain-link-coverage",
+      "title": "Terrain Link & Coverage Planner",
+      "tiers": [
+        "free",
+        "pro",
+        "api"
+      ],
+      "timeoutSeconds": 90,
+      "files": false
     }
   }
 }

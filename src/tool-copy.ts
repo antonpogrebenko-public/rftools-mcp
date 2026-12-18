@@ -32,9 +32,11 @@ export const DESCRIPTION_MAX_CHARS = 1700;
  * spell out a cross-section's layers, conductors, mask and roughness, and the
  * list reached 92,656 bytes. Raised to 110,000 at 2.13.0 (founder, 2026-12-08):
  * simulate_3d_antenna_solver adds 6,095 bytes and the list reached 103,171; the
- * rest is room for that tool's tuning settings.
+ * rest is room for that tool's tuning settings. Raised to 120,000 at 2.15.0
+ * (founder, 2026-12-18): simulate_terrain_link_coverage took the list to 110,288;
+ * the rest is room for the terrain tool's coverage and site modes.
  */
-export const LISTING_BUDGET_BYTES = 110_000;
+export const LISTING_BUDGET_BYTES = 120_000;
 
 /** MCP's limit on a tool name (and the Claude directory's). */
 export const TOOL_NAME_MAX_CHARS = 64;

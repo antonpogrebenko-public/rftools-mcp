@@ -297,6 +297,32 @@
           "freqStop": 0
         }
       }
+    },
+    "terrain_link_coverage": {
+      "slug": "terrain-link-coverage",
+      "title": "Terrain Link & Coverage Planner",
+      "question": "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
+      "description": "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
+      "returns": "The path length, the worst Fresnel clearance and whether 60 % is clear, ITM loss with free-space loss, mode and warnings; given power and sensitivity, received power, EIRP, ERP and the median, clear-air and rain margins; the profile per sample, and the terrain source and attribution.",
+      "example": {
+        "source": "preset",
+        "label": "2 m handheld to a repeater",
+        "arguments": {
+          "tx_lat_deg": 44.3876,
+          "tx_lon_deg": -71.1734,
+          "rx_lat_deg": 44.2706,
+          "rx_lon_deg": -71.3033,
+          "frequency_mhz": 146,
+          "txPower_dbm": 37,
+          "txGain_dbi": 0,
+          "txLoss_db": 0,
+          "tx_height_m": 1.5,
+          "rx_height_m": 30,
+          "rxGain_dbi": 6,
+          "rxLoss_db": 2,
+          "rxThreshold_dbm": -120
+        }
+      }
     }
   }
 }

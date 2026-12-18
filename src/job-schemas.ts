@@ -32,6 +32,7 @@ import rfCascade from '../vendor/shared/job-schemas/rf_cascade.json' with { type
 import satLinkBudget from '../vendor/shared/job-schemas/sat_link_budget.json' with { type: 'json' };
 import smpsControlLoop from '../vendor/shared/job-schemas/smps_control_loop.json' with { type: 'json' };
 import sparamPipeline from '../vendor/shared/job-schemas/sparam_pipeline.json' with { type: 'json' };
+import terrainLinkCoverage from '../vendor/shared/job-schemas/terrain_link_coverage.json' with { type: 'json' };
 
 /** One parameter of a job type, as the generated schema describes it. */
 export interface JobParamSchema {
@@ -104,6 +105,7 @@ const RAW_SCHEMAS = [
   satLinkBudget,
   smpsControlLoop,
   sparamPipeline,
+  terrainLinkCoverage,
 ] as unknown as JobSchema[];
 
 /** Every job type's schema, keyed by job type. */

@@ -94,9 +94,16 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ## Tools
 
-26 tools: six for calculators, one `simulate_*` tool for each of the 15 job
+27 tools: six for calculators, one `simulate_*` tool for each of the 16 job
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
+
+### What changed in 2.15.0
+
+- **`simulate_terrain_link_coverage`, a new tool** (rftools Terrain Link & Coverage Planner): a radio path over real terrain between two points given by latitude and longitude. It returns the ground profile, the earth bulge, the line of sight and the first Fresnel zone with the 60 % clearance verdict, NTIA ITM (Longley-Rice) v1.4 loss with its mode and warnings, P.676 gas and P.530 rain, and, given power and sensitivity, the received power, EIRP, ERP and the link margins.
+- **Terrain is AWS Open Data's Terrain Tiles.** The free lane runs on 3 arc-seconds (about 90 m) and paths up to 100 km. A paid key adds `terrainResolution: "1as"` (about 30 m) and paths up to 300 km. A longer path is refused, and the refusal names the limit.
+- **ITM's `refractivity_n` is the sea-level N₀**, which ITM itself reduces for the path's height. A refractivity measured at a mountain site must be converted to sea level first.
+- **The tool list's budget is 120,000 bytes** (was 110,000); the list is 110,288 bytes with the new tool.
 
 ### What changed in 2.14.0
 
@@ -585,7 +592,7 @@ Server-side jobs that are too heavy for in-browser computation. Each of the 14 j
 
 Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an anonymous upload, so this server refuses it first — locally, before the file is read and before any request is made — and says which variable to set rather than passing back a bare 401. The uploaded object is recorded against the key's account, and only that account may submit it.
 
-#### The 15 job types
+#### The 16 job types
 
 | Tool | `jobType` | What it does | Files | Time budget | Paid-only / free-lane bound |
 |------|-----------|--------------|-------|------------:|------------------------------|
@@ -604,6 +611,7 @@ Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an
 | `simulate_sat_link_budget` | `sat_link_budget` | Satellite & Terrestrial Link Budget | — | 240 s | — |
 | `simulate_smps_control_loop` | `smps_control_loop` | SMPS Control Loop Stability Analyzer | — | 300 s | — |
 | `simulate_sparam_pipeline` | `sparam_pipeline` | S-Parameter Analysis Pipeline | 1–4 × `.s1p`–`.s4p` | 120 s | — |
+| `simulate_terrain_link_coverage` | `terrain_link_coverage` | Terrain Link & Coverage Planner | — | 90 s | `terrainResolution: 1as`; free lane: paths up to 100 km |
 
 The time budget is the lane's cap, not an estimate: most jobs finish in 15–120 seconds, and queue wait may add more.
 

@@ -1,6 +1,6 @@
 {
   "name": "rftools-mcp",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "mcpName": "io.github.antonpogrebenko-public/rftools",
   "type": "module",
   "description": "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",

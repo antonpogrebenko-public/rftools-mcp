@@ -18490,7 +18490,8 @@ function calculateParabolicDishAntenna(inputs) {
       gain,
       hpbw,
       effectiveArea
-    }
+    },
+    intermediateValues: { lambda_m }
   };
 }
 var parabolicDishAntenna = {
@@ -18584,7 +18585,7 @@ var parabolicDishAntenna = {
       { symbol: "G", description: "Antenna gain", unit: "dBi" },
       { symbol: "η", description: "Aperture efficiency", unit: "" },
       { symbol: "D", description: "Dish diameter", unit: "m" },
-      { symbol: "λ", description: "Wavelength (0.3/f_GHz)", unit: "m" },
+      { symbol: "λ", description: "Wavelength (0.3/f_GHz)", unit: "m", intermediate: "lambda_m" },
       { symbol: "HPBW", description: "Half-power beamwidth", unit: "degrees" }
     ]
   },
@@ -56905,7 +56906,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.14.0",
+  version: "2.15.0",
   mcpName: "io.github.antonpogrebenko-public/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
@@ -57581,7 +57582,7 @@ async function handleSolve(api, args) {
 
 // ../rftools-mcp/src/tool-copy.ts
 var DESCRIPTION_MAX_CHARS = 1700;
-var LISTING_BUDGET_BYTES = 11e4;
+var LISTING_BUDGET_BYTES = 12e4;
 var TOOL_NAME_MAX_CHARS = 64;
 var PART_LABELS = { inputs: "Inputs:", example: "Example:", returns: "Returns:" };
 function composeDescription(copy) {
@@ -58145,6 +58146,17 @@ var job_schemas_default = {
       ],
       timeoutSeconds: 120,
       files: true
+    },
+    terrain_link_coverage: {
+      slug: "terrain-link-coverage",
+      title: "Terrain Link & Coverage Planner",
+      tiers: [
+        "free",
+        "pro",
+        "api"
+      ],
+      timeoutSeconds: 90,
+      files: false
     }
   }
 };
@@ -60858,6 +60870,256 @@ var sparam_pipeline_default = {
   }
 };
 
+// ../rftools-mcp/vendor/shared/job-schemas/terrain_link_coverage.json
+var terrain_link_coverage_default = {
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  $generated: "GENERATED FILE — do not edit. Source of truth is frontend/src/lib/tools/registry.ts; regenerate with cd frontend && npx tsx --tsconfig tsconfig.json ../scripts/sync_job_schemas.ts",
+  "x-jobType": "terrain_link_coverage",
+  "x-slug": "terrain-link-coverage",
+  "x-title": "Terrain Link & Coverage Planner",
+  "x-formulaRef": "NTIA ITM (Longley-Rice) v1.4, NTIA Institute for Telecommunication Sciences, Irregular Terrain Model, point-to-point mode",
+  "x-checks": [],
+  type: "object",
+  additionalProperties: false,
+  required: [
+    "tx_lat_deg",
+    "tx_lon_deg",
+    "rx_lat_deg",
+    "rx_lon_deg"
+  ],
+  properties: {
+    solveMode: {
+      type: "string",
+      enum: [
+        "profile"
+      ],
+      default: "profile",
+      "x-label": "Mode"
+    },
+    tx_lat_deg: {
+      type: "number",
+      minimum: -90,
+      maximum: 90,
+      "x-label": "Transmitter latitude",
+      "x-unit": "°",
+      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+    },
+    tx_lon_deg: {
+      type: "number",
+      minimum: -180,
+      maximum: 180,
+      "x-label": "Transmitter longitude",
+      "x-unit": "°",
+      "x-tooltip": "East positive, west negative."
+    },
+    tx_height_m: {
+      type: "number",
+      minimum: 0.5,
+      maximum: 3e3,
+      default: 30,
+      "x-label": "Transmitter antenna height",
+      "x-unit": "m",
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+    },
+    rx_lat_deg: {
+      type: "number",
+      minimum: -90,
+      maximum: 90,
+      "x-label": "Receiver latitude",
+      "x-unit": "°",
+      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+    },
+    rx_lon_deg: {
+      type: "number",
+      minimum: -180,
+      maximum: 180,
+      "x-label": "Receiver longitude",
+      "x-unit": "°",
+      "x-tooltip": "East positive, west negative."
+    },
+    rx_height_m: {
+      type: "number",
+      minimum: 0.5,
+      maximum: 3e3,
+      default: 10,
+      "x-label": "Receiver antenna height",
+      "x-unit": "m",
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+    },
+    frequency_mhz: {
+      type: "number",
+      minimum: 20,
+      maximum: 2e4,
+      default: 915,
+      "x-label": "Frequency",
+      "x-unit": "MHz",
+      "x-tooltip": "ITM (Longley-Rice) is defined from 20 MHz to 20 GHz."
+    },
+    polarization: {
+      type: "string",
+      enum: [
+        "vertical",
+        "horizontal"
+      ],
+      default: "vertical",
+      "x-label": "Polarization"
+    },
+    terrainResolution: {
+      type: "string",
+      enum: [
+        "3as",
+        "1as"
+      ],
+      default: "3as",
+      "x-label": "Terrain resolution",
+      "x-paidOnly": [
+        "1as"
+      ]
+    },
+    kFactor: {
+      type: "number",
+      minimum: 0.25,
+      maximum: 10,
+      default: 1.3333333333333333,
+      "x-label": "Effective earth factor k",
+      "x-dimensionless": true,
+      "x-step": 0.01,
+      "x-tooltip": "For the plotted earth bulge and the Fresnel clearance only. 4/3 is the standard atmosphere. ITM computes its own effective earth from the surface refractivity."
+    },
+    climate: {
+      type: "string",
+      enum: [
+        "equatorial",
+        "continental_subtropical",
+        "maritime_subtropical",
+        "desert",
+        "continental_temperate",
+        "maritime_temperate_land",
+        "maritime_temperate_sea"
+      ],
+      default: "continental_temperate",
+      "x-label": "Radio climate"
+    },
+    refractivity_n: {
+      type: "number",
+      minimum: 250,
+      maximum: 400,
+      default: 301,
+      "x-label": "Sea-level refractivity",
+      "x-unit": "N-units",
+      "x-tooltip": "Refractivity reduced to sea level, N₀, as the ITU-R P.453 maps give it. 301 N-units is ITM's continental temperate value. ITM lowers it for the height of the terrain, so enter the sea-level value for a mountain site too."
+    },
+    groundPermittivity: {
+      type: "number",
+      minimum: 1,
+      maximum: 100,
+      default: 15,
+      "x-label": "Ground relative permittivity",
+      "x-dimensionless": true,
+      "x-tooltip": "15 for average ground, 80 for sea water."
+    },
+    groundConductivity_spm: {
+      type: "number",
+      minimum: 1e-5,
+      maximum: 100,
+      default: 5e-3,
+      "x-label": "Ground conductivity",
+      "x-unit": "S/m",
+      "x-tooltip": "0.005 S/m for average ground, 5 S/m for sea water."
+    },
+    variability: {
+      type: "string",
+      enum: [
+        "broadcast",
+        "mobile",
+        "accidental",
+        "single_message"
+      ],
+      default: "broadcast",
+      "x-label": "Variability mode"
+    },
+    time_pct: {
+      type: "number",
+      default: 50,
+      "x-label": "Time percentage",
+      "x-unit": "%",
+      "x-tooltip": "The loss is not exceeded for this share of the time. Strictly between 0 and 100."
+    },
+    location_pct: {
+      type: "number",
+      default: 50,
+      "x-label": "Location percentage",
+      "x-unit": "%",
+      "x-tooltip": "Strictly between 0 and 100."
+    },
+    situation_pct: {
+      type: "number",
+      default: 50,
+      "x-label": "Situation percentage",
+      "x-unit": "%",
+      "x-tooltip": "ITM's confidence. Strictly between 0 and 100."
+    },
+    txPower_dbm: {
+      type: "number",
+      minimum: -30,
+      maximum: 90,
+      "x-label": "Transmit power",
+      "x-unit": "dBm",
+      "x-tooltip": "Optional. With a receiver threshold, the result adds the received power and the link margins."
+    },
+    txGain_dbi: {
+      type: "number",
+      minimum: -20,
+      maximum: 60,
+      default: 0,
+      "x-label": "Transmit antenna gain",
+      "x-unit": "dBi"
+    },
+    txLoss_db: {
+      type: "number",
+      minimum: 0,
+      maximum: 50,
+      default: 0,
+      "x-label": "Transmit feeder loss",
+      "x-unit": "dB"
+    },
+    rxGain_dbi: {
+      type: "number",
+      minimum: -20,
+      maximum: 60,
+      default: 0,
+      "x-label": "Receive antenna gain",
+      "x-unit": "dBi"
+    },
+    rxLoss_db: {
+      type: "number",
+      minimum: 0,
+      maximum: 50,
+      default: 0,
+      "x-label": "Receive feeder loss",
+      "x-unit": "dB"
+    },
+    rxThreshold_dbm: {
+      type: "number",
+      minimum: -170,
+      maximum: 0,
+      "x-label": "Receiver sensitivity",
+      "x-unit": "dBm",
+      "x-tooltip": "Optional. The received power the link needs."
+    },
+    targetAvailability_pct: {
+      type: "number",
+      minimum: 50,
+      maximum: 99.999,
+      default: 99.9,
+      "x-label": "Target availability",
+      "x-unit": "%",
+      "x-step": 0.01,
+      "x-tooltip": "Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz."
+    }
+  }
+};
+
 // ../rftools-mcp/src/job-schemas.ts
 var RAW_SCHEMAS = [
   antenna_3d_default,
@@ -60874,7 +61136,8 @@ var RAW_SCHEMAS = [
   rf_cascade_default,
   sat_link_budget_default,
   smps_control_loop_default,
-  sparam_pipeline_default
+  sparam_pipeline_default,
+  terrain_link_coverage_default
 ];
 var JOB_SCHEMAS = Object.fromEntries(
   RAW_SCHEMAS.map((s) => [s["x-jobType"], s])
@@ -63919,6 +64182,32 @@ var agent_copy_default = {
           freqStop: 0
         }
       }
+    },
+    terrain_link_coverage: {
+      slug: "terrain-link-coverage",
+      title: "Terrain Link & Coverage Planner",
+      question: "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
+      description: "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
+      returns: "The path length, the worst Fresnel clearance and whether 60 % is clear, ITM loss with free-space loss, mode and warnings; given power and sensitivity, received power, EIRP, ERP and the median, clear-air and rain margins; the profile per sample, and the terrain source and attribution.",
+      example: {
+        source: "preset",
+        label: "2 m handheld to a repeater",
+        arguments: {
+          tx_lat_deg: 44.3876,
+          tx_lon_deg: -71.1734,
+          rx_lat_deg: 44.2706,
+          rx_lon_deg: -71.3033,
+          frequency_mhz: 146,
+          txPower_dbm: 37,
+          txGain_dbi: 0,
+          txLoss_db: 0,
+          tx_height_m: 1.5,
+          rx_height_m: 30,
+          rxGain_dbi: 6,
+          rxLoss_db: 2,
+          rxThreshold_dbm: -120
+        }
+      }
     }
   }
 };
@@ -64535,7 +64824,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.14.0"
+    version: "2.15.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });
