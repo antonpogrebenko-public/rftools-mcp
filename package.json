@@ -1,7 +1,7 @@
 {
   "name": "rftools-mcp",
-  "version": "2.15.0",
-  "mcpName": "io.github.antonpogrebenko-public/rftools",
+  "version": "2.15.1",
+  "mcpName": "io.github.rftools-io/rftools",
   "type": "module",
   "description": "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
   "keywords": [
@@ -33,10 +33,10 @@
   "homepage": "https://rftools.io",
   "repository": {
     "type": "git",
-    "url": "https://github.com/antonpogrebenko-public/rftools-mcp"
+    "url": "https://github.com/rftools-io/rftools-mcp"
   },
   "bugs": {
-    "url": "https://github.com/antonpogrebenko-public/rftools-mcp/issues"
+    "url": "https://github.com/rftools-io/rftools-mcp/issues"
   },
   "scripts": {
     "test": "node --test test/*.test.js",

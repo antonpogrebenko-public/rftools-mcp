@@ -901,7 +901,7 @@ var rfLinkBudget = {
   ],
   visualization: { type: "signal-chain" },
   relatedCalculators: ["db-converter", "vswr-return-loss", "eirp-calculator", "free-space-path-loss", "line-of-sight", "5g-nr-link-budget", "lora-link-budget", "ble-link-budget"],
-  relatedTools: ["sat-link-budget", "rf-cascade"],
+  relatedTools: ["sat-link-budget", "rf-cascade", "terrain-link-coverage"],
   relatedBlogPosts: ["rf-link-budget-explained", "cubesat-uhf-link-budget-walkthrough"],
   verificationData: [
     {
@@ -19880,6 +19880,7 @@ var lineOfSight = {
     curve: { x: "antennaHeight1", y: "maxLosDistance", range: [1, 1e3], scale: "log" }
   },
   relatedCalculators: ["fresnel-zone", "free-space-path-loss", "rf-link-budget", "antenna-downtilt", "link-margin"],
+  relatedTools: ["terrain-link-coverage"],
   validity: LINE_OF_SIGHT_VALIDITY,
   assumptions: [
     {
@@ -22556,6 +22557,7 @@ var loraLinkBudget = {
   },
   visualization: { type: "none" },
   relatedCalculators: ["ble-link-budget", "rf-link-budget", "link-margin", "free-space-path-loss", "ism-coexistence", "fresnel-zone"],
+  relatedTools: ["terrain-link-coverage"],
   relatedBlogPosts: ["rf-link-budget-explained"],
   liveWidgets: [{ type: "ism-coexistence", position: "below-outputs", props: { bandMhz: 868 } }],
   validity: LORA_VALIDITY,
@@ -38494,6 +38496,7 @@ var fresnelZone = {
     curve: { x: "distance", y: "radiusM", range: [0.1, 50], scale: "log" }
   },
   relatedCalculators: ["free-space-path-loss", "rf-link-budget", "link-margin", "line-of-sight"],
+  relatedTools: ["terrain-link-coverage"],
   relatedBlogPosts: ["rf-link-budget-explained"],
   liveWidgets: [
     { type: "space-weather", position: "above-outputs" },
@@ -56906,8 +56909,8 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.15.0",
-  mcpName: "io.github.antonpogrebenko-public/rftools",
+  version: "2.15.1",
+  mcpName: "io.github.rftools-io/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
   keywords: [
@@ -56939,10 +56942,10 @@ var package_default = {
   homepage: "https://rftools.io",
   repository: {
     type: "git",
-    url: "https://github.com/antonpogrebenko-public/rftools-mcp"
+    url: "https://github.com/rftools-io/rftools-mcp"
   },
   bugs: {
-    url: "https://github.com/antonpogrebenko-public/rftools-mcp/issues"
+    url: "https://github.com/rftools-io/rftools-mcp/issues"
   },
   scripts: {
     test: "node --test test/*.test.js",
@@ -64824,7 +64827,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.15.0"
+    version: "2.15.1"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });

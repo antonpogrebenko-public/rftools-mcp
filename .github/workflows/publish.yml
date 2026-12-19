@@ -6,7 +6,7 @@
 #  workflow's OIDC identity, so this repo holds no publish secret.
 #
 #  One-time setup on npmjs.com: package settings -> Trusted Publisher ->
-#  GitHub Actions, with organization "antonpogrebenko-public", repository
+#  GitHub Actions, with organization "rftools-io", repository
 #  "rftools-mcp", workflow filename "publish.yml", and the allowed action set
 #  to permit `npm publish` (a configuration created now allows only
 #  `npm stage publish` unless direct publishing is ticked).

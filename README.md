@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-compatible-green)](https://modelcontextprotocol.io)
 
-**MCP server for [rftools.io](https://rftools.io) — 259 RF & electronics calculators + 15 server-side simulation tools for AI agents.**
+**MCP server for [rftools.io](https://rftools.io) — 259 RF & electronics calculators + 16 server-side simulation tools for AI agents.**
 
 Give Claude, Cursor, or any MCP-compatible AI assistant access to validated engineering calculators and heavy server-side simulations. Microstrip impedance, link budgets, filter design, converter sizing, antenna patterns, and 200+ more calculators — plus NEC2 antenna simulation, FDTD, Monte Carlo, SMPS analysis, EMI estimation, and more, all callable as MCP tools.
 
@@ -97,6 +97,14 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 27 tools: six for calculators, one `simulate_*` tool for each of the 16 job
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
+
+### What changed in 2.15.1
+
+No tool was added, removed or renamed, and no tool's arguments changed.
+
+- **The repository moved to the `rftools-io` organization**: <https://github.com/rftools-io/rftools-mcp>. The npm package is still `rftools-mcp`.
+- **The MCP registry name is now `io.github.rftools-io/rftools`.** The old entry, `io.github.antonpogrebenko-public/rftools`, stops at 2.15.0 and will be marked deprecated. A client that installs from npm by package name needs no change.
+- **The line-of-sight, Fresnel zone, RF link budget and LoRa link budget calculators name the terrain planner as a related tool** in `get_calculator_info`, as their pages do since 2026-12-19.
 
 ### What changed in 2.15.0
 
