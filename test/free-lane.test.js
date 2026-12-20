@@ -103,4 +103,6 @@ test("terrain's description states the free limits, the path's among them (terra
   assert.match(text, /radius_km max 10/);
   assert.match(text, /terrainResolution cannot be 1as without a paid key/);
   assert.match(text, /locationProbability cannot be on without a paid key/);
+  // Phase C: the sites mode is paid only.
+  assert.match(text, /solveMode cannot be sites without a paid key/);
 });

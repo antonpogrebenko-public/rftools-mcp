@@ -21,6 +21,8 @@ const HEADLINE_KEYS = new Set([
   'error',
   // A result's statistics (a terrain coverage map's `coverage.stats`).
   'stats',
+  // The answer of a terrain sites run: the chosen set, its standing and the solver.
+  'selection',
 ]);
 
 export interface SummariseOptions {

@@ -1,0 +1,486 @@
+{
+ "mode": "sites",
+ "radius_km": 2.0,
+ "frequency_mhz": 146.0,
+ "rxHeight_m": 1.5,
+ "sites": [
+  {
+   "index": 0,
+   "name": "Summit",
+   "lat_deg": 44.2706,
+   "lon_deg": -71.3033,
+   "ground_m": 1911.29,
+   "antenna_m": 30.0,
+   "eirp_dbm": 48.0,
+   "erp_dbm": 45.85,
+   "pattern": {
+    "type": "omni"
+   },
+   "coveredShare_pct": 50.14,
+   "coveredArea_km2": 4.697,
+   "computedArea_km2": 9.369,
+   "computedShare_pct": 74.675,
+   "maxPower_dbm": -27.9,
+   "medianPower_dbm": -49.9,
+   "gas_dbkm": 0.00042,
+   "chosen": true
+  },
+  {
+   "index": 1,
+   "name": "Pinkham",
+   "lat_deg": 44.257,
+   "lon_deg": -71.278,
+   "ground_m": 1209.92,
+   "antenna_m": 20.0,
+   "eirp_dbm": 48.0,
+   "erp_dbm": 45.85,
+   "pattern": {
+    "type": "omni"
+   },
+   "coveredShare_pct": 62.427,
+   "coveredArea_km2": 5.866,
+   "computedArea_km2": 9.397,
+   "computedShare_pct": 74.778,
+   "maxPower_dbm": -27.9,
+   "medianPower_dbm": -37.4,
+   "gas_dbkm": 0.00043,
+   "chosen": false
+  },
+  {
+   "index": 2,
+   "name": "Base Station",
+   "lat_deg": 44.27,
+   "lon_deg": -71.333,
+   "ground_m": 1034.0,
+   "antenna_m": 30.0,
+   "eirp_dbm": 48.0,
+   "erp_dbm": 45.85,
+   "pattern": {
+    "type": "omni"
+   },
+   "coveredShare_pct": 43.562,
+   "coveredArea_km2": 3.89,
+   "computedArea_km2": 8.931,
+   "computedShare_pct": 70.893,
+   "maxPower_dbm": -27.9,
+   "medianPower_dbm": -54.3,
+   "gas_dbkm": 0.00043,
+   "chosen": true
+  },
+  {
+   "index": 3,
+   "name": "Ridge",
+   "lat_deg": 44.295,
+   "lon_deg": -71.295,
+   "ground_m": 1155.0,
+   "antenna_m": 30.0,
+   "eirp_dbm": 48.0,
+   "erp_dbm": 45.85,
+   "pattern": {
+    "type": "directional",
+    "azimuth_deg": 180.0,
+    "beamwidth_deg": 90.0,
+    "frontToBack_db": 15.0
+   },
+   "coveredShare_pct": 45.539,
+   "coveredArea_km2": 4.292,
+   "computedArea_km2": 9.425,
+   "computedShare_pct": 75.0,
+   "maxPower_dbm": -27.9,
+   "medianPower_dbm": -57.7,
+   "gas_dbkm": 0.00043,
+   "chosen": false
+  }
+ ],
+ "coverage": {
+  "grid": {
+   "rows": 89,
+   "cols": 91,
+   "cellSize_m": 92.663,
+   "north_deg": 44.312986407,
+   "south_deg": 44.238819741,
+   "west_deg": -71.358118635,
+   "east_deg": -71.252203972,
+   "dlat_deg": 0.0008333333333333334,
+   "dlon_deg": 0.0011638973923494575,
+   "order": "Row 0 is the northern edge and each row runs west to east; a cell's value is at its centre.",
+   "cellRule": "Each 93 m cell takes, from each site, the received power of the nearest computed point within one cell (93 m) on that site's radials; cells within 1 km of a site take only other sites' values, and nothing is extrapolated."
+  },
+  "sampling": {
+   "radials": 104,
+   "radialSpacing_deg": 3.461538,
+   "edgeArc_m": 120.8,
+   "step_m": 92.663,
+   "stepBeyond10km_m": null,
+   "nearSite_km": 1.0,
+   "evaluatedPoints": 4992,
+   "pointsPerSite": 1248,
+   "statement": "Each of the 4 sites was computed as a coverage map: 104 radials (3.462\u00b0 apart), at every terrain sample (93 m) from 1 km to 2 km, 1,248 points a site. Each 93 m cell takes, from each site, the received power of the nearest computed point within one cell (93 m) on that site's radials; cells within 1 km of a site take only other sites' values, and nothing is extrapolated."
+  },
+  "receivedPower": {
+   "encoding": "int16 little-endian, base64",
+   "scale_db": 0.1,
+   "unit": "dBm",
+   "noData": -32768,
+   "data": "AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDH/aT9q/2r/aP9bv0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgMP8yfzJ/K/8f/yl/Mf8x/zs/ACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAICq/hX+Ff7c/bP9rP2k/aT9of1u/Wn9df11/Ur9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACA4/zQ/Mb8xPzE/M78qfyW/Ff8iPyI/MD8Bv0l/SX9AIAAgACAAIAAgACAAIAAgACAsf6x/lj+WP7s/cT9pP2x/bH9l/2I/Xb9Wv1K/Ur9Sv1D/W39mP0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAID4/AH9Af37/Ob82PzE/Nf8wfy4/LD8mvyO/Kr8qvzm/Ab9Nf0x/TH9TP0AgACAAIAAgLH+sf61/rX+tf4L/tP9sv2w/ab9pv2M/V79i/1p/Uv9Tf0y/Tn9WP2c/cX9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAg/RH9Kf0S/Qn9/vz+/O786fzS/Mr80PzH/Lz84vw8/eX8Fv1K/UL9bP1a/W/9AICx/rH+tf61/rn+qP5g/uL9v/2u/bT9mv2H/Wn9T/2I/Yr9af1T/TL9N/03/X39qP3e/d79AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAMf1K/TT9QP0//ST9Lv0q/Qz98fwA/ff85/zn/AL9Pv2W/Tz9hP2O/Y79ff2J/YH9gf0E/gT+tf65/rn+vv6+/gz+yv3K/bb9rP1+/V39Yv1g/Y79r/2t/X79S/1Z/WT9jf2N/eT96/3r/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAav1L/Vj9NP1c/V79Rf0u/UT9Hf0I/Vf9Xv16/Yj9lf2n/bD9n/2n/Z/9kf2Z/Zn9jv06/g3+wf2t/bn+vv6+/sP+K/7M/bj9rP2Z/Wb9WP1s/YD9pP3B/bb9g/2B/YH9ZP2O/dP9Bv4Q/v798f0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAhf1q/Xf9Vf1I/WP9Xv1E/UX9Mf0x/T39of2l/a79sv2v/bH9rf2u/aT9kv2N/YP9jv0l/gf+B/7x/b7+vv7D/sP+KP7t/a39m/2L/X39ZP1o/YP9pP2s/bX9zP29/ZX9uf2q/cv9tv3x/Qr+/v3w/TT+AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAkf2R/Yf9bf1t/U/9Tv1A/VH9Uf2c/Z79nv2q/av9jP2D/YP9rv2T/af9hP1x/W79bv3Y/SX+R/6x/r7+tv7D/rr+wv5J/uf9lf16/WX9U/1D/Wj9h/2+/bL9v/3H/eL9tf3W/cj97P3W/QT+BP4//vr9+v0t/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAmv2Z/Y/9if15/WL9Y/1g/V79qv2j/bH9tP2w/az9qP2e/Zj9iP13/Vj9eP1s/Xf9f/2j/dj9Nf6V/on+vv7D/sj+yP69/kn+xv2V/Wr9Of1J/Wb9g/2L/dz9zv3a/dr9+/31/Rr+G/72/d/98f05/r7+uf6r/i3+1f0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAICe/Yr9jf2J/Zf9kP2W/Zb9sv2r/cD9s/2x/bH9ff18/W/9YP1Q/UH9U/1i/XX9i/2f/aH91P2z/TT+if5+/sj+yP7O/tT+1P4Q/rT9Uv1G/VD9gP2j/cP93f39/RT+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tf6x/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgMv+pv1B/S39QP0n/Rr9QP1i/a399v0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAjP5O/ln+Yv5s/nr+fv4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDh/ej92f3C/Zf9Lv1g/pP+u/6s/sD+yP7D/r7+uf61/rH+AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAyv60/qX9h/2A/WL9SP05/RX9a/2i/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIC4/sH+uf6O/nf+gP6O/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgNv92/3F/Z79X/05/YP+wf6w/s3+zv7I/sP+vv65/rX+sf4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDQ/rf+xv2p/av9mP2W/Tn9Af0k/aL9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgHj+f/65/tT+2v7h/un+AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACA2/3b/cX9kv1q/Tf9jP7E/sn+1P7O/sj+w/6+/rn+rv6Z/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgLv+7P3v/e/94f3j/eH9Of0B/ST9Y/0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAdv5//pj+1P7a/uH+6f4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDQ/cP9r/2S/Xj9R/2N/tT+2v7U/s7+yP7D/r7+uf6i/nL+AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAFP7n/R3+JP4e/gb+k/0M/Rv9R/2F/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAICD/oT+j/6W/qX+x/7p/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgLj9tP21/aP9xf13/bL+0/7a/tT+zv7I/sP+vv65/qL+cv4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAGP78/ef9Kv41/kr+Bf7a/TL9Hv1o/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgHP+c/5z/o7+kP6i/qf+uv4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACA/f3k/d794f0b/uv94f7a/tT+1P7O/sj+w/6+/rn+F/63/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAq/g3+AP79/ST+MP4n/q39bv14/cH9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAWP5c/lj+Wf6G/pL+n/6r/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAID9/Sr+D/4f/h/+6f7h/tr+1P7O/sj+w/6+/jr+uf2D/YP9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDZ/mj+Sv4a/kL+P/4K/if+lv17/bf9wf0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIBI/nf+SP43/k3+Uv5S/lz+Z/4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACALf5m/lT+T/7h/uH+2v7U/s7+yP7S/ub+C/6m/YD9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgMD+vv6o/l/+nv5P/uT9sv1z/bL9t/3u/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgEj+Of54/lD+E/77/TD+Nv5S/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIBt/mb+lf7p/uH+2v7U/s7+yP7I/tv+4f77/cH9p/0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgGz+vf6v/vz9nf6d/pr+sP1r/VH9lP3r/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgCv+K/4d/nb+UP4i/sz9zP3o/Qb+QP4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgJf+l/7p/uH+xv7a/tT+zv7I/sP+2v7h/uH+6f6n/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgLT98v3L/Wv9a/0g/rf9Rv0v/T79Pv2U/dD9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAe/h3+j/54/j/+A/6//dD9xf3r/Sb+If4AgACAAIAAgACAAIAAgACAAIAAgACAAIDn/uD+1P6+/sD+tP7I/sP+xP7H/tr+4f7h/un+AIAAgACAAIAAgACAAIAAgACAAIBT/b793f3c/az9ef12/UH9/vz+/Cf9Tv1z/aj9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgAz+Ev50/mH+M/4z/vD9n/22/bf97f3s/Sz+AIAAgACAAIAAgACAAIAAgACA6f7h/uH+2v7a/sL+vv60/rL+w/6+/sf+xf7T/tH+4f7e/un+6f4AgACAAIAAgIX+af48/sX9v/3//S7+Af7L/YX9hf0g/Sr9QP1u/Xb9o/0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACADP57/nv+Zf5P/in+Hv7K/ar9qv3K/e39+v0c/q3+6f7p/un+6f7p/un+4f7h/uH+2v7a/tT+v/65/r7+uv63/r7+uv7F/sL+0f7L/sv+3f7a/tr+3/7U/tb+1v5q/jz+NP4H/hz+Jv4s/iT+4f2p/b39cf1x/W79j/0AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIBl/lv+Zf5h/mH+UP4P/g/+sf2e/Zb9s/2z/ef9cv6O/uH+4f7h/uH+4f7a/tr+2v7U/tT+zv7O/rn+uf6+/rf+vP61/r7+wP7B/sX+y/7H/tP+2v7a/tr+2v7M/sz+af5h/jz+Xv5B/kH+Qf4W/gD+AP7t/aT9zf25/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgBX+Ff4L/mD+bf6F/lL++P3Y/Yj9gv2d/bL9tv09/lL+Zv7a/tr+2v7a/tr+1P7U/s7+zv7I/sj+tf65/rn+vv64/rL+uf63/rz+uf67/sT+0v7U/tT+1P7U/tT+1P7U/s7+zv7I/sj+Vf4r/i/+L/4n/kf+Sv7N/QCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIDU/dT96/13/oX+j/4p/in+uP2N/YL9iP10/QT+Pv4n/kH+1P7U/tT+1P7O/s7+yP7I/sP+w/6x/rX+uf60/qr+sv60/rf+s/6x/rT+u/7L/s7+zv7O/s7+zv7O/s7+yP7I/sj+rP6s/t39LP5E/lX+Xf5d/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAqf2p/ZD9lP6U/pb+Av7H/Zj9i/1//bL92/0Q/gj+I/55/s7+zv7O/sj+yP7I/sP+w/6+/r7+sf61/rT+uf6s/rP+s/6z/q3+q/6t/rr+yP7I/sj+yP7I/sj+yP7D/sP+w/6x/hX+n/6f/mL+sf6x/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgFT9L/1T/Z3+rP5o/ij+mP2H/Xr9gv2n/eD96/0G/hH+Gv7I/sj+w/7D/sP+vv6+/rn+uf6x/rH+tf6V/qj+/P2s/qb+nf6m/qb+pP46/sP+w/7D/sP+w/7D/sP+vv6+/p79m/61/rX+sf6x/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAv/SD9YP2G/af+Tv7f/av9gP1t/XP9oP3K/en9+v0G/sP+w/6+/r7+vv65/rn+tP60/oL9ef2o/sb9lf2V/Sr+8f2W/Sf+3v3f/bb9tv2E/Wv9of2+/r7+vv65/rn+tf61/rX+sf6t/gCAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAA/R/9nv6r/gb+w/3D/Vj9bv2I/Z/9w/3a/eb9TP6+/rn+uf65/gD+tf61/oj9S/0AgACAxv16/Wb9a/1r/Zb9d/1R/Xn9gv2C/Wr9f/3S/bn+uf65/rX+tf61/rH+sf4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAH/2C/YL9lv4N/tL9ev16/ZL9tv29/cD9zf33/ff9mv12/an9eP14/Zf9AIAAgACAAIAAgACAZv1a/Tj9Tv1B/U/9Zv10/XT9cf2Z/R/+tf61/rX+sf6x/rH+AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAsf6x/q7+Lv6y/bL9ov3C/eL9sv2w/bD9v/1G/SH9Uf1R/QCAAIAAgACAAIAAgACAAIAAgACAAIAt/S39X/1n/W/9mf2Z/bP9fP6x/rH+sf4AgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAICt/vz98v3y/ev9/v3v/dz93P29/Ub9AIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgA=="
+  },
+  "bestServer": {
+   "encoding": "uint8, base64",
+   "noData": 255,
+   "values": "the index of the strongest site in sites[]; ties go to the earlier site",
+   "data": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAAAAP////////////////////////////////////////////////////////////////////////////8CAgICAgICAgL//////////////////wAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////////AgICAgICAgICAgICAgIC////////////AAAAAAAAAAAAAAAAAAAAAAAAAP///////////////////////////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAv////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgIC/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////////////////////////////8CAgICAgICAgICAgICAgICAgICAgICAgICAgIAAgAAAAAAAAAAAAAA////////AAAAAAAAAAAAAAAAAAAAAP////////////////////////////////////8CAgICAgICAgICAgICAgL/////////AgICAAIAAgICAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAAAA/////////////////////////////////////wICAgICAgICAgICAv//////////////AAAAAAACAgAAAAAAAAL/////////////////AAAAAAAAAAAAAAAAAP///////////////////////////////////wICAgICAgICAgIC/////////////////wAAAgAAAAAAAAAAAAICAv////////////////8AAAAAAAAAAAAAAAD/////////////////////////////////////AgICAgICAgIC/////////////////wAAAAAAAAAAAAAAAAICAgL//////////////////wAAAAAAAAAAAAAAAP///////////////////////////////////wICAgICAgICAv////////////////8AAAAAAAACAAAAAgICAgIC//////////////////8AAAAAAAAAAAAAAAD//////////////////////////////////wICAgICAgICAv//////////////////AAAAAAAAAgICAgICAgICAgL//////////////////wAAAAAAAAAAAAAA////////////////////////////////////AgICAgICAgL//////////////////wAAAAAAAAICAgICAgICAgIC//////////////////8AAAAAAAAAAAAAAP///////////////////////////////////wICAgICAgL///////////////////8AAAAAAAACAgICAgICAgICAv///////////////////wAAAAAAAAAAAAAA//////////////////////////////////8CAgICAgIC////////////////////AAAAAAAAAgICAgICAgICAgL///////////////////8AAAAAAAAAAAAAAP//////////////////////////////////AgICAgICAv///////////////////wAAAAAAAAICAgICAgICAgIC////////////////////AAAAAAAAAAAAAAD//////////////////////////////////wICAgICAgL///////////////////8AAAAAAAACAgICAgICAgICAv///////////////////wAAAAAAAAAAAAAA//////////////////////////////////8CAgICAgIC////////////////////AAAAAAAAAgICAgICAgICAgL///////////////////8AAAAAAAAAAAAAAP//////////////////////////////////AgICAgICAv///////////////////wAAAAAAAAICAgICAgICAgIC////////////////////AAAAAAAAAAAAAAD//////////////////////////////////wICAgICAgL///////////////////8AAAAAAAACAgICAgICAgICAv//////////////////AAAAAAAAAAAAAAD///////////////////////////////////8CAgICAgICAv//////////////////AAAAAAAAAgICAgICAgICAgL//////////////////wAAAAAAAAAAAAAA////////////////////////////////////AgICAgICAgL//////////////////wAAAAAAAgICAgICAgICAgIC/////////////////wAAAAAAAAAAAAAAAP///////////////////////////////////wICAgICAgICAv//////////////////AAAAAAICAgICAgAAAgIC//////////////////8AAAAAAAAAAAAAAAD///////////////////////////////////8CAgICAgICAgL//////////////////wAAAAICAgICAgIAAAICAv////////////////8AAAAAAAAAAAAAAAD///////////////////////////////////8CAgICAgICAgICAv////////////////8AAAICAgICAgICAAAAAAL///////////////8AAAAAAAAAAAAAAAAA/////////////////////////////////////wICAgICAgICAgICAv///////////////wICAgACAgICAAAAAAAA/////////////wAAAAAAAAAAAAAAAAAA//////////////////////////////////////8CAgICAgICAgICAgIC////////////AgICAgICAAICAgIAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAP//////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////////////////////////////8CAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgICAgICAgICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////////////////////////////////////8CAgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////////////////////////////////////////////wICAgICAgICAgICAgICAgICAgICAgICAv//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////////////////////////////////////////////////AgICAgICAgICAgICAgICAgICAgIC////////AAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////AgICAgICAgICAgICAgICAgL//////////////wAAAAAAAAAAAAAAAP///////////////////////////////////////////////////////////////////////wICAgICAgICAgIC//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+  },
+  "locationProbability": null,
+  "shows": "chosen",
+  "showsStatement": "The maps show the chosen sites: the union is the strongest power from any of them in each cell, and the best server the site it comes from.",
+  "stats": {
+   "threshold_dbm": -50.0,
+   "requestedArea_km2": 21.459,
+   "computedArea_km2": 16.084,
+   "computedShare_pct": 74.95,
+   "coveredArea_km2": 7.652,
+   "coveredShare_pct": 47.574,
+   "maxPower_dbm": -27.9,
+   "medianPower_dbm": -51.5,
+   "cells": {
+    "requested": 2499,
+    "computed": 1873
+   }
+  },
+  "itmModes_pct": {
+   "line_of_sight": 100.0,
+   "diffraction": 0.0,
+   "troposcatter": 0.0
+  }
+ },
+ "target": {
+  "kind": "points",
+  "points": 12,
+  "unit": "points",
+  "notComputed": 0,
+  "offMap": 0,
+  "rule": "A point takes its cell's value on each site's map; shares are of all the points given. A point within 1 km of a site, where ITM is not defined and the maps have no value, counts as covered by that site. A point no site computed (off every map, or where terrain is missing) counts as not covered.",
+  "details": [
+   {
+    "lat_deg": 44.26,
+    "lon_deg": -71.325,
+    "power_dbm": -30.0,
+    "site": 2,
+    "nearSite": null,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.26,
+    "lon_deg": -71.31400000000001,
+    "power_dbm": -33.1,
+    "site": 0,
+    "nearSite": null,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.26,
+    "lon_deg": -71.303,
+    "power_dbm": -29.4,
+    "site": 0,
+    "nearSite": null,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.26,
+    "lon_deg": -71.292,
+    "power_dbm": -44.7,
+    "site": 0,
+    "nearSite": null,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.268,
+    "lon_deg": -71.325,
+    "power_dbm": -59.3,
+    "site": 0,
+    "nearSite": 2,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.268,
+    "lon_deg": -71.31400000000001,
+    "power_dbm": -31.2,
+    "site": 2,
+    "nearSite": 0,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.268,
+    "lon_deg": -71.303,
+    "power_dbm": null,
+    "site": null,
+    "nearSite": 0,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.268,
+    "lon_deg": -71.292,
+    "power_dbm": null,
+    "site": null,
+    "nearSite": 0,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.275999999999996,
+    "lon_deg": -71.325,
+    "power_dbm": -63.0,
+    "site": 0,
+    "nearSite": 2,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.275999999999996,
+    "lon_deg": -71.31400000000001,
+    "power_dbm": -41.2,
+    "site": 0,
+    "nearSite": null,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.275999999999996,
+    "lon_deg": -71.303,
+    "power_dbm": null,
+    "site": null,
+    "nearSite": 0,
+    "covered": true
+   },
+   {
+    "lat_deg": 44.275999999999996,
+    "lon_deg": -71.292,
+    "power_dbm": -32.2,
+    "site": 0,
+    "nearSite": null,
+    "covered": true
+   }
+  ]
+ },
+ "selection": {
+  "status": "proven_minimal",
+  "proven": true,
+  "reachable": true,
+  "requiredShare_pct": 90.0,
+  "maxSites": null,
+  "chosen": [
+   0,
+   2
+  ],
+  "chosenNames": [
+   "Summit",
+   "Base Station"
+  ],
+  "coveredShare_pct": 100.0,
+  "maxShare_pct": 100.0,
+  "smallestNotRuledOut": 2,
+  "statement": "2 sites cover 100.0 % of the target, meeting 90 %: Summit, Base Station. No smaller set of these candidates meets it (proven minimal).",
+  "tieRule": "Among equally small sets, the one covering the most; among those, the earliest candidates in the order given.",
+  "solver": {
+   "name": "HiGHS (scipy.optimize.milp): a set-cover integer programme",
+   "timeLimit_s": 60.0,
+   "seconds": 0.408,
+   "patterns": 4,
+   "greedySize": 2,
+   "timedOut": false,
+   "steps": [
+    "greedy cover: 2 sites",
+    "fewest sites: 2, proven",
+    "ties: the most cover at 2 sites, then the earliest candidates"
+   ]
+  }
+ },
+ "ranking": [
+  {
+   "index": 0,
+   "name": "Summit",
+   "aloneShare_pct": 75.0,
+   "rank": 1,
+   "chosen": true,
+   "lossIfRemoved_pct": 50.0
+  },
+  {
+   "index": 1,
+   "name": "Pinkham",
+   "aloneShare_pct": 16.667,
+   "rank": 3,
+   "chosen": false,
+   "lossIfRemoved_pct": null
+  },
+  {
+   "index": 2,
+   "name": "Base Station",
+   "aloneShare_pct": 50.0,
+   "rank": 2,
+   "chosen": true,
+   "lossIfRemoved_pct": 25.0
+  },
+  {
+   "index": 3,
+   "name": "Ridge",
+   "aloneShare_pct": 0.0,
+   "rank": 4,
+   "chosen": false,
+   "lossIfRemoved_pct": null
+  }
+ ],
+ "received": {
+  "formula": "Per site: EIRP in the point's direction \u2212 ITM loss \u2212 gas \u00d7 distance \u2212 clutter + receive gain \u2212 receive feeder loss; the union takes the strongest site",
+  "rxGain_dbi": 0.0,
+  "rxLoss_db": 0.0,
+  "rxThreshold_dbm": -50.0,
+  "gas": {
+   "waterVapourExceeded_pct": 50.0,
+   "readAt": "each site's own position",
+   "model": "ITU-R P.676-12 ground-level specific attenuation \u00d7 distance"
+  },
+  "clutter": null
+ },
+ "itm": {
+  "version": "NTIA ITM v1.4",
+  "source": "https://github.com/NTIA/itm (tag v1.4, commit 668e4ab0b31a7ea1e949e4824272955d63e7c731)",
+  "percentages": {
+   "time": 50.0,
+   "location": 50.0,
+   "situation": 50.0
+  },
+  "receiverHeight_m": 1.5,
+  "warnings": [
+   {
+    "code": "itm_warning_0x0020",
+    "field": "path",
+    "message": "The path is near ITM's lower distance limit; for paths this short the line-of-sight and free-space path loss calculators are the better tools.",
+    "points": 20,
+    "share_pct": 0.41
+   },
+   {
+    "code": "itm_warning_0x0080",
+    "field": "tx",
+    "message": "The transmitter's horizon angle is steep, so ITM's small-angle approximations may not hold: check for terrain rising sharply near the transmitter.",
+    "points": 1941,
+    "share_pct": 39.58
+   },
+   {
+    "code": "itm_warning_0x0100",
+    "field": "rx",
+    "message": "The receiver's horizon angle is steep, so ITM's small-angle approximations may not hold: check for terrain rising sharply near the receiver.",
+    "points": 1789,
+    "share_pct": 36.48
+   },
+   {
+    "code": "itm_warning_0x0200",
+    "field": "tx",
+    "message": "The transmitter's horizon is under a tenth of the smooth-earth horizon distance: an obstacle close to the transmitter dominates the path. Raising the antenna or moving it clear of the obstacle changes the result most.",
+    "points": 2957,
+    "share_pct": 60.3
+   },
+   {
+    "code": "itm_warning_0x0400",
+    "field": "rx",
+    "message": "The receiver's horizon is under a tenth of the smooth-earth horizon distance: an obstacle close to the receiver dominates the path. Raising the antenna or moving it clear of the obstacle changes the result most.",
+    "points": 2896,
+    "share_pct": 59.05
+   },
+   {
+    "code": "itm_warning_0x4000",
+    "field": "refractivity_n",
+    "message": "ITM's surface refractivity at this path's height is small; treat the loss with care.",
+    "points": 194,
+    "share_pct": 3.96
+   }
+  ],
+  "inputs": {
+   "climate": "continental_temperate",
+   "refractivity_n": 301.0,
+   "groundPermittivity": 15.0,
+   "groundConductivity_spm": 0.005,
+   "polarization": "vertical",
+   "variability": "broadcast",
+   "mdvar": 3
+  }
+ },
+ "terrain": {
+  "dataset": "Terrain Tiles",
+  "publisher": "AWS Open Data registry (s3://elevation-tiles-prod/skadi/), built by Mapzen/Tilezen (joerd)",
+  "published": "2016-04",
+  "copiedAt": [
+   "2026-11-21"
+  ],
+  "tiles": [
+   {
+    "tile": "N44W072",
+    "origin": "public",
+    "copiedAt": "2026-11-21"
+   }
+  ],
+  "resolution": "3as",
+  "spacing": "3 arc-seconds (about 93 m north-south, 66 m east-west at 44.3\u00b0 N)",
+  "raisedToSeaLevel_pct": 0.0,
+  "note": "Heights below sea level are raised to 0 m, so a path over water runs along the sea surface, not the seabed; land below sea level, such as the Dead Sea shore or Death Valley, is treated as sea level too.",
+  "reads": {
+   "localHits": 0,
+   "cacheHits": 0,
+   "derived": 1,
+   "publicReads": 1,
+   "oceanTiles": 0,
+   "missingTiles": 0,
+   "cacheWrites": 2,
+   "cacheWriteFailures": 0,
+   "wallSeconds": 0.094
+  }
+ },
+ "attribution": {
+  "terrain": [
+   "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736;",
+   "Australia terrain data \u00a9 Commonwealth of Australia (Geoscience Australia) 2017;",
+   "Austria terrain data \u00a9 offene Daten \u00d6sterreichs \u2013 Digitales Gel\u00e4ndemodell (DGM) \u00d6sterreich;",
+   "Canada terrain data contains information licensed under the Open Government Licence \u2013 Canada;",
+   "Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers;",
+   "Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+   "Mexico terrain data source: INEGI, Continental relief, 2016;",
+   "New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved);",
+   "Norway terrain data \u00a9 Kartverket;",
+   "United Kingdom terrain data \u00a9 Environment Agency copyright and/or database right 2015. All rights reserved;",
+   "United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey."
+  ],
+  "itm": "Path loss computed with the Irregular Terrain Model (ITM, Longley-Rice), software created by the U.S. Department of Commerce, National Telecommunications and Information Administration (NTIA), Institute for Telecommunication Sciences, release v1.4 (https://github.com/NTIA/itm), used unmodified."
+ },
+ "notModelled": [
+  "Buildings and vegetation: the terrain is a bare-earth model, unless a clutter category is chosen, and then only as P.2108's statistics at the receiver",
+  "Multipath fading",
+  "Anomalous propagation such as ducting, beyond ITM's climate statistics",
+  "The antennas' vertical patterns: the horizontal pattern entered applies at every elevation",
+  "Rain: the map is for clear air"
+ ],
+ "heavy": [
+  "coverage.receivedPower.data",
+  "coverage.bestServer.data"
+ ],
+ "runCost": {
+  "points": 4992,
+  "profileSamples": 82368,
+  "cells": 7744,
+  "gridCells": 8099,
+  "quantiles": 0,
+  "processes": 4,
+  "tiles": 1,
+  "sites": 4
+ },
+ "summary": {
+  "sites": 4,
+  "radius_km": 2.0,
+  "threshold_dbm": -50.0,
+  "coveredShare_pct": 47.574,
+  "coveredArea_km2": 7.652,
+  "maxPower_dbm": -27.9,
+  "medianPower_dbm": -51.5,
+  "shows": "chosen",
+  "chosen": 2,
+  "selectionStatus": "proven_minimal",
+  "targetShare_pct": 100.0,
+  "cellSize_m": 92.7,
+  "lane": "paid"
+ }
+}

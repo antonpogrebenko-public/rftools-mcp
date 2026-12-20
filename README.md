@@ -98,6 +98,12 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.17.0
+
+- **`simulate_terrain_link_coverage` maps several sites** with `solveMode: "sites"` (paid keys): 2 to 50 candidates in `sites`, each with its own height, EIRP and pattern or the form's, mapped on one grid out to `radius_km`. The result gives the strongest power from any of them and the strongest site at each point, and each site's covered share at `rxThreshold_dbm`.
+- **With a target it finds the fewest sites.** Give an area (`polygon`, up to 500 corners) or receiver points (`points`, up to 1,000 coordinate rows) and `requiredShare_pct`, optionally `maxSites`. The result names the fewest candidates covering that share, whether the set is proven minimal, the best found in the solver's 60 s, or out of reach (then the most the candidates cover), and ranks every candidate by its share alone and what the chosen set loses without it. Ties go to the larger cover, then to the earlier candidates, so the same request returns the same set.
+- **A summary keeps the selection.** The chosen set, its standing and the solver stay in the summary with the statistics; the power and best-site grids are left out as `heavy`, and `full: true` returns them.
+
 ### What changed in 2.16.0
 
 - **`simulate_terrain_link_coverage` maps coverage** with `solveMode: "coverage"`: the area one transmitter reaches, from the transmitter's position alone (`radius_km`, 2 to 10 km on a free key, up to 100 km on a paid one). ITM runs along radials over the terrain, and the result gives the covered share and area at `rxThreshold_dbm`, the median and peak received power, the share not computed and why, and how the map was sampled. Options: a directional antenna (`pattern`, `patternAzimuth_deg`, `patternBeamwidth_deg`, `patternFrontToBack_db`), ITU-R P.2108 clutter at the receiver (`clutter`), and, with a paid key, a location-probability layer (`locationProbability: "on"`) from ITM's own location variability.
@@ -626,7 +632,7 @@ Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an
 | `simulate_sat_link_budget` | `sat_link_budget` | Satellite & Terrestrial Link Budget | — | 240 s | — |
 | `simulate_smps_control_loop` | `smps_control_loop` | SMPS Control Loop Stability Analyzer | — | 300 s | — |
 | `simulate_sparam_pipeline` | `sparam_pipeline` | S-Parameter Analysis Pipeline | 1–4 × `.s1p`–`.s4p` | 120 s | — |
-| `simulate_terrain_link_coverage` | `terrain_link_coverage` | Terrain Link & Coverage Planner | — | 90 s | `terrainResolution: 1as`; free lane: paths up to 100 km |
+| `simulate_terrain_link_coverage` | `terrain_link_coverage` | Terrain Link & Coverage Planner | — | 1350 s | `solveMode: sites`, `terrainResolution: 1as`, `locationProbability: on`; free lane: `radius_km` max 10, profile paths up to 100 km |
 
 The time budget is the lane's cap, not an estimate: most jobs finish in 15–120 seconds, and queue wait may add more.
 

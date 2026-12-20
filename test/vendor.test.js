@@ -37,6 +37,7 @@ const FIXTURE_NAMES = [
   'smps-subharmonic.json',
   'magnetics-verified.json',
   'terrain-coverage-pro.json',
+  'terrain-sites-points.json',
 ];
 
 const hasSharedContract = existsSync(MONOREPO_JOB_SCHEMAS) && existsSync(MONOREPO_PROVENANCE);

@@ -256,6 +256,24 @@ test('full: true returns a coverage map with its grids', () => {
   assert.equal(shaped.result.coverage.locationProbability.data, payload.coverage.locationProbability.data);
 });
 
+// Several sites (openspec terrain-link-coverage, Phase C): the selection is the answer, so the
+// summary keeps the chosen set, its standing and the solver; the grids go as for a coverage map.
+test('a sites result summarises with the chosen set and its standing, without the grids', () => {
+  const payload = fixture('terrain-sites-points.json');
+  assert.deepEqual(payload.heavy, ['coverage.receivedPower.data', 'coverage.bestServer.data']);
+  const { value } = summariseResult(payload);
+  const text = JSON.stringify(value);
+  assert.ok(text.length < 8000, `summary is ${text.length} characters`);
+  assert.equal(value.summary.selectionStatus, 'proven_minimal');
+  assert.deepEqual(value.selection.chosen, payload.selection.chosen);
+  assert.equal(value.selection.status, 'proven_minimal');
+  assert.equal(value.selection.coveredShare_pct, payload.selection.coveredShare_pct);
+  assert.equal(value.coverage.stats.coveredShare_pct, payload.coverage.stats.coveredShare_pct);
+  // The grids are gone: listed as heavy, or with their container when the budget needs the room.
+  assert.ok(!text.includes(payload.coverage.receivedPower.data.slice(0, 64)));
+  assert.ok(!text.includes(payload.coverage.bestServer.data.slice(0, 64)));
+});
+
 test('a heavy path that does not resolve is ignored', () => {
   const { value } = summariseResult({ summary: { a: 1 }, heavy: ['nowhere.data', 'summary.a.b'], x: 2 });
   assert.deepEqual(value.summary, { a: 1 });

@@ -47,6 +47,7 @@ FIXTURE_NAMES=(
   smps-subharmonic.json
   magnetics-verified.json
   terrain-coverage-pro.json
+  terrain-sites-points.json
 )
 
 if [ ! -d "$JOB_SCHEMAS_SRC" ] || [ ! -f "$PROVENANCE_SRC" ] || [ ! -f "$AGENT_COPY_SRC" ]; then

@@ -301,9 +301,9 @@
     "terrain_link_coverage": {
       "slug": "terrain-link-coverage",
       "title": "Terrain Link & Coverage Planner",
-      "question": "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
-      "description": "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
-      "returns": "Profile: path length, worst Fresnel clearance, ITM and free-space loss with mode and warnings, and, given power and sensitivity, received power, EIRP and margins; coverage: share and area at the threshold, median and peak power, sampling, and the power grid, with location probability on paid plans.",
+      "question": "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      "description": "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      "returns": "Profile: Fresnel clearance, ITM and free-space loss with mode and warnings, received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target (proven or not), ranking.",
       "freeLimits": [
         "a profile's path from 1 km to 100 km (300 km with a paid key)"
       ],

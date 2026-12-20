@@ -8,35 +8,50 @@
   "x-checks": [],
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "tx_lat_deg",
-    "tx_lon_deg"
-  ],
+  "required": [],
   "properties": {
     "solveMode": {
       "type": "string",
       "enum": [
         "profile",
-        "coverage"
+        "coverage",
+        "sites"
       ],
       "default": "profile",
-      "x-label": "Mode"
+      "x-label": "Mode",
+      "x-paidOnly": [
+        "sites"
+      ]
     },
     "tx_lat_deg": {
       "type": "number",
       "minimum": -90,
       "maximum": 90,
+      "x-requiredWhen": {
+        "key": "solveMode",
+        "value": [
+          "profile",
+          "coverage"
+        ]
+      },
       "x-label": "Transmitter latitude",
       "x-unit": "°",
-      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+      "x-tooltip": "Profile and coverage, and required there. North positive. Decimal degrees (WGS 84)."
     },
     "tx_lon_deg": {
       "type": "number",
       "minimum": -180,
       "maximum": 180,
+      "x-requiredWhen": {
+        "key": "solveMode",
+        "value": [
+          "profile",
+          "coverage"
+        ]
+      },
       "x-label": "Transmitter longitude",
       "x-unit": "°",
-      "x-tooltip": "East positive, west negative."
+      "x-tooltip": "Profile and coverage, and required there. East positive, west negative."
     },
     "tx_height_m": {
       "type": "number",
@@ -368,6 +383,54 @@
       "x-paidOnly": [
         "on"
       ]
+    },
+    "sites": {
+      "type": "array",
+      "x-requiredWhen": {
+        "key": "solveMode",
+        "value": "sites"
+      },
+      "x-label": "Sites",
+      "x-hidden": true,
+      "x-tooltip": "Sites mode only: 2 to 50 sites, each {name, lat_deg, lon_deg, height_m, eirp_dbm, azimuth_deg, beamwidth_deg, frontToBack_db}, or a CSV row in that order. A blank height or EIRP takes tx_height_m or txPower_dbm + txGain_dbi − txLoss_db; an azimuth makes the site directional."
+    },
+    "polygon": {
+      "type": "array",
+      "x-label": "Target area",
+      "x-hidden": true,
+      "x-tooltip": "Sites mode, optional: the area to cover, 3 to 500 corners as [lat, lon] pairs in order around it, within reach of the sites. Give an area or points, not both."
+    },
+    "points": {
+      "type": "array",
+      "x-label": "Receiver points",
+      "x-hidden": true,
+      "x-tooltip": "Sites mode, optional: up to 1,000 receiver points as [lat, lon] pairs or \"lat,lon\" rows. Coordinates only: the tool does not look up addresses."
+    },
+    "requiredShare_pct": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100,
+      "default": 90,
+      "x-label": "Required share",
+      "x-unit": "%",
+      "x-tooltip": "Sites mode with a target: the share of the area, or of the points, the chosen sites must cover at the threshold.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "sites"
+      }
+    },
+    "maxSites": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 50,
+      "x-label": "Most sites",
+      "x-dimensionless": true,
+      "x-step": 1,
+      "x-tooltip": "Sites mode with a target, optional: the most sites the selection may choose.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "sites"
+      }
     }
   }
 }
