@@ -301,9 +301,12 @@
     "terrain_link_coverage": {
       "slug": "terrain-link-coverage",
       "title": "Terrain Link & Coverage Planner",
-      "question": "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
-      "description": "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
-      "returns": "The path length, the worst Fresnel clearance and whether 60 % is clear, ITM loss with free-space loss, mode and warnings; given power and sensitivity, received power, EIRP, ERP and the median, clear-air and rain margins; the profile per sample, and the terrain source and attribution.",
+      "question": "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      "description": "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      "returns": "Profile: path length, worst Fresnel clearance, ITM and free-space loss with mode and warnings, and, given power and sensitivity, received power, EIRP and margins; coverage: share and area at the threshold, median and peak power, sampling, and the power grid, with location probability on paid plans.",
+      "freeLimits": [
+        "a profile's path from 1 km to 100 km (300 km with a paid key)"
+      ],
       "example": {
         "source": "preset",
         "label": "2 m handheld to a repeater",

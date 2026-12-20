@@ -98,6 +98,13 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.16.0
+
+- **`simulate_terrain_link_coverage` maps coverage** with `solveMode: "coverage"`: the area one transmitter reaches, from the transmitter's position alone (`radius_km`, 2 to 10 km on a free key, up to 100 km on a paid one). ITM runs along radials over the terrain, and the result gives the covered share and area at `rxThreshold_dbm`, the median and peak received power, the share not computed and why, and how the map was sampled. Options: a directional antenna (`pattern`, `patternAzimuth_deg`, `patternBeamwidth_deg`, `patternFrontToBack_db`), ITU-R P.2108 clutter at the receiver (`clutter`), and, with a paid key, a location-probability layer (`locationProbability: "on"`) from ITM's own location variability.
+- **A coverage summary leaves the grids out.** A result names its bulk parts in `heavy` (the coverage map's base64 power and probability grids, megabytes on a large map), and the summary replaces each with a stand-in giving its size, so the statistics, sampling and attribution fit; `full: true` returns the grids. A result over 12 MB is stored gzipped, which the server reads.
+- **The terrain tool's description states the free path limit**: a profile's path from 1 km to 100 km on a free key (300 km with a paid key), in the "Free lane:" line beside the parameter bounds. It depends on all four coordinates, so no parameter bound could state it.
+- The receiver's coordinates are needed only for a profile; the schema requires only the transmitter's.
+
 ### What changed in 2.15.1
 
 No tool was added, removed or renamed, and no tool's arguments changed.

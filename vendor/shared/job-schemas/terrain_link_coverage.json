@@ -10,15 +10,14 @@
   "additionalProperties": false,
   "required": [
     "tx_lat_deg",
-    "tx_lon_deg",
-    "rx_lat_deg",
-    "rx_lon_deg"
+    "tx_lon_deg"
   ],
   "properties": {
     "solveMode": {
       "type": "string",
       "enum": [
-        "profile"
+        "profile",
+        "coverage"
       ],
       "default": "profile",
       "x-label": "Mode"
@@ -52,17 +51,33 @@
       "type": "number",
       "minimum": -90,
       "maximum": 90,
+      "x-requiredWhen": {
+        "key": "solveMode",
+        "value": "profile"
+      },
       "x-label": "Receiver latitude",
       "x-unit": "°",
-      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+      "x-tooltip": "Profile only, and required there. North positive. Decimal degrees (WGS 84).",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "profile"
+      }
     },
     "rx_lon_deg": {
       "type": "number",
       "minimum": -180,
       "maximum": 180,
+      "x-requiredWhen": {
+        "key": "solveMode",
+        "value": "profile"
+      },
       "x-label": "Receiver longitude",
       "x-unit": "°",
-      "x-tooltip": "East positive, west negative."
+      "x-tooltip": "Profile only, and required there. East positive, west negative.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "profile"
+      }
     },
     "rx_height_m": {
       "type": "number",
@@ -71,7 +86,25 @@
       "default": 10,
       "x-label": "Receiver antenna height",
       "x-unit": "m",
-      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m. In a coverage map, the height of every receiver."
+    },
+    "radius_km": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 100,
+      "default": 10,
+      "x-label": "Coverage radius",
+      "x-unit": "km",
+      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first kilometre around the site is not computed.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "coverage"
+      },
+      "x-tier": {
+        "free": {
+          "maximum": 10
+        }
+      }
     },
     "frequency_mhz": {
       "type": "number",
@@ -192,7 +225,7 @@
       "maximum": 90,
       "x-label": "Transmit power",
       "x-unit": "dBm",
-      "x-tooltip": "Optional. With a receiver threshold, the result adds the received power and the link margins."
+      "x-tooltip": "Optional for a profile: with a receiver sensitivity, the result adds the received power and the link margins. Required for a coverage map."
     },
     "txGain_dbi": {
       "type": "number",
@@ -232,7 +265,7 @@
       "maximum": 0,
       "x-label": "Receiver sensitivity",
       "x-unit": "dBm",
-      "x-tooltip": "Optional. The received power the link needs."
+      "x-tooltip": "The received power the link needs. Optional for a profile; required for a coverage map, which reports the area at or above it."
     },
     "targetAvailability_pct": {
       "type": "number",
@@ -242,7 +275,99 @@
       "x-label": "Target availability",
       "x-unit": "%",
       "x-step": 0.01,
-      "x-tooltip": "Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz."
+      "x-tooltip": "Profile only. Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "profile"
+      }
+    },
+    "pattern": {
+      "type": "string",
+      "enum": [
+        "omni",
+        "directional"
+      ],
+      "default": "omni",
+      "x-label": "Antenna pattern",
+      "x-tooltip": "Coverage only. The pattern's peak gain is the transmit antenna gain. A directional pattern also needs where it points, its beamwidth and its front-to-back ratio.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "coverage"
+      }
+    },
+    "patternAzimuth_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "x-label": "Pointing direction",
+      "x-unit": "°",
+      "x-tooltip": "Where the main lobe points, clockwise from true north. Required for a directional pattern.",
+      "x-showWhen": {
+        "key": "pattern",
+        "value": "directional"
+      }
+    },
+    "patternBeamwidth_deg": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 359,
+      "default": 60,
+      "x-label": "Horizontal beamwidth",
+      "x-unit": "°",
+      "x-tooltip": "The half-power (−3 dB) beamwidth in the horizontal plane.",
+      "x-showWhen": {
+        "key": "pattern",
+        "value": "directional"
+      }
+    },
+    "patternFrontToBack_db": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 20,
+      "x-label": "Front-to-back ratio",
+      "x-unit": "dB",
+      "x-tooltip": "How far below the peak the pattern is straight behind the antenna.",
+      "x-showWhen": {
+        "key": "pattern",
+        "value": "directional"
+      }
+    },
+    "clutter": {
+      "type": "string",
+      "enum": [
+        "none",
+        "water_sea",
+        "open_rural",
+        "suburban",
+        "urban",
+        "trees_forest",
+        "dense_urban"
+      ],
+      "default": "none",
+      "x-label": "Clutter at the receiver",
+      "x-tooltip": "Coverage only. The loss of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "coverage"
+      }
+    },
+    "locationProbability": {
+      "type": "string",
+      "enum": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "x-label": "Location-probability layer",
+      "x-tooltip": "Coverage only, on Pro and API. A second map: at each point, the share of locations that reach your threshold, from ITM's location variability.",
+      "x-showWhen": {
+        "key": "solveMode",
+        "value": "coverage"
+      },
+      "x-paidOnly": [
+        "on"
+      ]
     }
   }
 }

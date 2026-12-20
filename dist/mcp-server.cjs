@@ -56909,7 +56909,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.15.1",
+  version: "2.16.0",
   mcpName: "io.github.rftools-io/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
@@ -58158,7 +58158,7 @@ var job_schemas_default = {
         "pro",
         "api"
       ],
-      timeoutSeconds: 90,
+      timeoutSeconds: 900,
       files: false
     }
   }
@@ -60886,15 +60886,14 @@ var terrain_link_coverage_default = {
   additionalProperties: false,
   required: [
     "tx_lat_deg",
-    "tx_lon_deg",
-    "rx_lat_deg",
-    "rx_lon_deg"
+    "tx_lon_deg"
   ],
   properties: {
     solveMode: {
       type: "string",
       enum: [
-        "profile"
+        "profile",
+        "coverage"
       ],
       default: "profile",
       "x-label": "Mode"
@@ -60928,17 +60927,33 @@ var terrain_link_coverage_default = {
       type: "number",
       minimum: -90,
       maximum: 90,
+      "x-requiredWhen": {
+        key: "solveMode",
+        value: "profile"
+      },
       "x-label": "Receiver latitude",
       "x-unit": "°",
-      "x-tooltip": "North positive. Decimal degrees (WGS 84)."
+      "x-tooltip": "Profile only, and required there. North positive. Decimal degrees (WGS 84).",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "profile"
+      }
     },
     rx_lon_deg: {
       type: "number",
       minimum: -180,
       maximum: 180,
+      "x-requiredWhen": {
+        key: "solveMode",
+        value: "profile"
+      },
       "x-label": "Receiver longitude",
       "x-unit": "°",
-      "x-tooltip": "East positive, west negative."
+      "x-tooltip": "Profile only, and required there. East positive, west negative.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "profile"
+      }
     },
     rx_height_m: {
       type: "number",
@@ -60947,7 +60962,25 @@ var terrain_link_coverage_default = {
       default: 10,
       "x-label": "Receiver antenna height",
       "x-unit": "m",
-      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m."
+      "x-tooltip": "Above the ground at the site, not above sea level. ITM is defined for 0.5–3,000 m. In a coverage map, the height of every receiver."
+    },
+    radius_km: {
+      type: "number",
+      minimum: 2,
+      maximum: 100,
+      default: 10,
+      "x-label": "Coverage radius",
+      "x-unit": "km",
+      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first kilometre around the site is not computed.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "coverage"
+      },
+      "x-tier": {
+        free: {
+          maximum: 10
+        }
+      }
     },
     frequency_mhz: {
       type: "number",
@@ -61068,7 +61101,7 @@ var terrain_link_coverage_default = {
       maximum: 90,
       "x-label": "Transmit power",
       "x-unit": "dBm",
-      "x-tooltip": "Optional. With a receiver threshold, the result adds the received power and the link margins."
+      "x-tooltip": "Optional for a profile: with a receiver sensitivity, the result adds the received power and the link margins. Required for a coverage map."
     },
     txGain_dbi: {
       type: "number",
@@ -61108,7 +61141,7 @@ var terrain_link_coverage_default = {
       maximum: 0,
       "x-label": "Receiver sensitivity",
       "x-unit": "dBm",
-      "x-tooltip": "Optional. The received power the link needs."
+      "x-tooltip": "The received power the link needs. Optional for a profile; required for a coverage map, which reports the area at or above it."
     },
     targetAvailability_pct: {
       type: "number",
@@ -61118,7 +61151,99 @@ var terrain_link_coverage_default = {
       "x-label": "Target availability",
       "x-unit": "%",
       "x-step": 0.01,
-      "x-tooltip": "Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz."
+      "x-tooltip": "Profile only. Rain (ITU-R P.530) is computed from 99 % to 99.999 % and from 1 GHz.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "profile"
+      }
+    },
+    pattern: {
+      type: "string",
+      enum: [
+        "omni",
+        "directional"
+      ],
+      default: "omni",
+      "x-label": "Antenna pattern",
+      "x-tooltip": "Coverage only. The pattern's peak gain is the transmit antenna gain. A directional pattern also needs where it points, its beamwidth and its front-to-back ratio.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "coverage"
+      }
+    },
+    patternAzimuth_deg: {
+      type: "number",
+      minimum: 0,
+      maximum: 360,
+      "x-label": "Pointing direction",
+      "x-unit": "°",
+      "x-tooltip": "Where the main lobe points, clockwise from true north. Required for a directional pattern.",
+      "x-showWhen": {
+        key: "pattern",
+        value: "directional"
+      }
+    },
+    patternBeamwidth_deg: {
+      type: "number",
+      minimum: 1,
+      maximum: 359,
+      default: 60,
+      "x-label": "Horizontal beamwidth",
+      "x-unit": "°",
+      "x-tooltip": "The half-power (−3 dB) beamwidth in the horizontal plane.",
+      "x-showWhen": {
+        key: "pattern",
+        value: "directional"
+      }
+    },
+    patternFrontToBack_db: {
+      type: "number",
+      minimum: 3,
+      maximum: 60,
+      default: 20,
+      "x-label": "Front-to-back ratio",
+      "x-unit": "dB",
+      "x-tooltip": "How far below the peak the pattern is straight behind the antenna.",
+      "x-showWhen": {
+        key: "pattern",
+        value: "directional"
+      }
+    },
+    clutter: {
+      type: "string",
+      enum: [
+        "none",
+        "water_sea",
+        "open_rural",
+        "suburban",
+        "urban",
+        "trees_forest",
+        "dense_urban"
+      ],
+      default: "none",
+      "x-label": "Clutter at the receiver",
+      "x-tooltip": "Coverage only. The loss of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "coverage"
+      }
+    },
+    locationProbability: {
+      type: "string",
+      enum: [
+        "off",
+        "on"
+      ],
+      default: "off",
+      "x-label": "Location-probability layer",
+      "x-tooltip": "Coverage only, on Pro and API. A second map: at each point, the share of locations that reach your threshold, from ITM's location variability.",
+      "x-showWhen": {
+        key: "solveMode",
+        value: "coverage"
+      },
+      "x-paidOnly": [
+        "on"
+      ]
     }
   }
 };
@@ -63712,7 +63837,9 @@ var HEADLINE_KEYS = /* @__PURE__ */ new Set([
   "op",
   "reason",
   "decision",
-  "error"
+  "error",
+  // A result's statistics (a terrain coverage map's `coverage.stats`).
+  "stats"
 ]);
 var DEFAULTS = {
   maxSeries: 50,
@@ -63774,7 +63901,8 @@ function collect(node, headlineAbove, depth, out) {
     if (isScalar(value)) continue;
     const isElided = !Array.isArray(value) && "elided" in value;
     const headline = headlineAbove || typeof key === "string" && HEADLINE_KEYS.has(key);
-    if (!isElided) {
+    const holdsHeadline = !Array.isArray(value) && Object.keys(value).some((k) => HEADLINE_KEYS.has(k));
+    if (!isElided && !holdsHeadline) {
       out.push({
         parent: node,
         key,
@@ -63854,6 +63982,29 @@ function enforceBudget(root, budget) {
   if (size(root) > budget) fitToBudget(root, budget, true);
   return { elided, truncated: true };
 }
+function withoutHeavy(source) {
+  const heavy = Array.isArray(source.heavy) ? source.heavy.filter((p) => typeof p === "string") : [];
+  if (heavy.length === 0) return source;
+  const root = { ...source };
+  for (const path2 of heavy) {
+    const keys = path2.split(".");
+    let node = root;
+    let ok2 = true;
+    for (const key of keys.slice(0, -1)) {
+      const child = node[key];
+      if (child === null || typeof child !== "object" || Array.isArray(child)) {
+        ok2 = false;
+        break;
+      }
+      node[key] = { ...child };
+      node = node[key];
+    }
+    const last = keys[keys.length - 1];
+    if (!ok2 || !(last in node)) continue;
+    node[last] = { elided: "heavy", chars: size(node[last]), hint: "full: true returns it" };
+  }
+  return root;
+}
 function summariseResult(payload, opts = {}) {
   const maxSeries = opts.maxSeries ?? DEFAULTS.maxSeries;
   const maxSeriesChars = opts.maxSeriesChars ?? DEFAULTS.maxSeriesChars;
@@ -63863,7 +64014,7 @@ function summariseResult(payload, opts = {}) {
     const { elided: elided2, truncated: truncated2 } = enforceBudget(value2, budget);
     return { value: value2, elided: elided2, truncated: truncated2 };
   }
-  const source = payload;
+  const source = withoutHeavy(payload);
   const rest = {};
   for (const key of ["summary", "warnings"]) {
     if (source[key] !== void 0) rest[key] = reduce(source[key], maxSeries, maxSeriesChars);
@@ -64189,9 +64340,12 @@ var agent_copy_default = {
     terrain_link_coverage: {
       slug: "terrain-link-coverage",
       title: "Terrain Link & Coverage Planner",
-      question: "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
-      description: "Check a radio path over real terrain: the ground profile between two points, the earth bulge, the line of sight and the first Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, and the link margin against fading and rain.",
-      returns: "The path length, the worst Fresnel clearance and whether 60 % is clear, ITM loss with free-space loss, mode and warnings; given power and sensitivity, received power, EIRP, ERP and the median, clear-air and rain margins; the profile per sample, and the terrain source and attribution.",
+      question: "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      description: "Check a radio path over real terrain, or map the coverage of one site: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
+      returns: "Profile: path length, worst Fresnel clearance, ITM and free-space loss with mode and warnings, and, given power and sensitivity, received power, EIRP and margins; coverage: share and area at the threshold, median and peak power, sampling, and the power grid, with location probability on paid plans.",
+      freeLimits: [
+        "a profile's path from 1 km to 100 km (300 km with a paid key)"
+      ],
       example: {
         source: "preset",
         label: "2 m handheld to a repeater",
@@ -64613,7 +64767,7 @@ function toolDescriptionFor(jobType) {
       `Takes ${spec.min === 0 ? "up to" : `${spec.min} to`} ${spec.max} ${spec.extensions.join("/")} file(s) via inputFiles (inline) or inputPaths (local paths); the server uploads them. ${UPLOAD_NEEDS_KEY}`
     );
   }
-  const bounds = freeLaneBounds(jobType);
+  const bounds = [...freeLaneBounds(jobType), ...copy.freeLimits ?? []];
   if (bounds.length) inputs.push(`Free lane: ${bounds.join("; ")}.`);
   if (schema["x-checks"]?.length) inputs.push(`Cross-parameter checks: ${schema["x-checks"].join(", ")}.`);
   inputs.push(
@@ -64827,7 +64981,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.15.1"
+    version: "2.16.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });

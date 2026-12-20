@@ -229,3 +229,35 @@ test('the summarised JSON is compact, not pretty-printed', () => {
   const text = JSON.stringify(shaped);
   assert.ok(!text.includes('\n  '), 'expected compact JSON');
 });
+
+// A terrain coverage map (openspec terrain-link-coverage, task 5.10): its grids
+// are listed in `heavy` and left out of the summary; `full: true` has them.
+test('a coverage map summarises with its stats and without the grids its heavy list names', () => {
+  const payload = fixture('terrain-coverage-pro.json');
+  assert.deepEqual(payload.heavy, ['coverage.receivedPower.data', 'coverage.locationProbability.data']);
+  const { value } = summariseResult(payload);
+  const text = JSON.stringify(value);
+  assert.ok(text.length < 8000, `summary is ${text.length} characters`);
+  assert.equal(value.summary.coveredShare_pct, payload.summary.coveredShare_pct);
+  assert.equal(value.coverage.stats.coveredShare_pct, payload.coverage.stats.coveredShare_pct);
+  assert.equal(value.coverage.receivedPower.data.elided, 'heavy');
+  assert.equal(value.coverage.receivedPower.data.chars, JSON.stringify(payload.coverage.receivedPower.data).length);
+  assert.equal(value.coverage.locationProbability.data.elided, 'heavy');
+  assert.equal(value.coverage.receivedPower.scale_db, 0.1);
+  assert.ok(!text.includes(payload.coverage.receivedPower.data.slice(0, 64)));
+  // The payload itself is untouched.
+  assert.equal(typeof payload.coverage.receivedPower.data, 'string');
+});
+
+test('full: true returns a coverage map with its grids', () => {
+  const payload = fixture('terrain-coverage-pro.json');
+  const shaped = shapeResult('terrain_link_coverage', 'job-1', { status: 'completed' }, payload, { full: true });
+  assert.equal(shaped.result.coverage.receivedPower.data, payload.coverage.receivedPower.data);
+  assert.equal(shaped.result.coverage.locationProbability.data, payload.coverage.locationProbability.data);
+});
+
+test('a heavy path that does not resolve is ignored', () => {
+  const { value } = summariseResult({ summary: { a: 1 }, heavy: ['nowhere.data', 'summary.a.b'], x: 2 });
+  assert.deepEqual(value.summary, { a: 1 });
+  assert.equal(value.x, 2);
+});

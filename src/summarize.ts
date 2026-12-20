@@ -19,6 +19,8 @@ const HEADLINE_KEYS = new Set([
   'reason',
   'decision',
   'error',
+  // A result's statistics (a terrain coverage map's `coverage.stats`).
+  'stats',
 ]);
 
 export interface SummariseOptions {
@@ -121,7 +123,10 @@ function collect(node: unknown, headlineAbove: boolean, depth: number, out: Cand
     if (isScalar(value)) continue;
     const isElided = !Array.isArray(value) && 'elided' in (value as Record<string, unknown>);
     const headline = headlineAbove || (typeof key === 'string' && HEADLINE_KEYS.has(key));
-    if (!isElided) {
+    // A container holding a headline key is not elided whole: its other
+    // branches go first, so `coverage.stats` outlives `coverage.sampling`.
+    const holdsHeadline = !Array.isArray(value) && Object.keys(value as Record<string, unknown>).some((k) => HEADLINE_KEYS.has(k));
+    if (!isElided && !holdsHeadline) {
       out.push({
         parent: node as Record<string, unknown>,
         key,
@@ -272,6 +277,39 @@ export interface SummarisedResult {
  * summary that described them as `{length, min, max}` would no longer say what
  * was computed.
  */
+/**
+ * The payload with every path its `heavy` list names replaced by a short
+ * stand-in. A result lists there the parts that are bulk by design — a
+ * coverage map's encoded grids, megabytes of base64 (openspec
+ * terrain-link-coverage, design decision 9) — so the summary leaves them out
+ * outright instead of spending its budget truncating them; `full: true`
+ * returns them. Paths are dotted keys from the top; one that does not resolve
+ * is ignored. Nothing outside the named paths is copied or changed.
+ */
+export function withoutHeavy(source: Record<string, unknown>): Record<string, unknown> {
+  const heavy = Array.isArray(source.heavy) ? source.heavy.filter((p): p is string => typeof p === 'string') : [];
+  if (heavy.length === 0) return source;
+  const root: Record<string, unknown> = { ...source };
+  for (const path of heavy) {
+    const keys = path.split('.');
+    let node: Record<string, unknown> = root;
+    let ok = true;
+    for (const key of keys.slice(0, -1)) {
+      const child = node[key];
+      if (child === null || typeof child !== 'object' || Array.isArray(child)) {
+        ok = false;
+        break;
+      }
+      node[key] = { ...(child as Record<string, unknown>) };
+      node = node[key] as Record<string, unknown>;
+    }
+    const last = keys[keys.length - 1];
+    if (!ok || !(last in node)) continue;
+    node[last] = { elided: 'heavy', chars: size(node[last]), hint: 'full: true returns it' };
+  }
+  return root;
+}
+
 export function summariseResult(payload: unknown, opts: SummariseOptions = {}): SummarisedResult {
   const maxSeries = opts.maxSeries ?? DEFAULTS.maxSeries;
   const maxSeriesChars = opts.maxSeriesChars ?? DEFAULTS.maxSeriesChars;
@@ -283,7 +321,7 @@ export function summariseResult(payload: unknown, opts: SummariseOptions = {}): 
     return { value, elided, truncated };
   }
 
-  const source = payload as Record<string, unknown>;
+  const source = withoutHeavy(payload as Record<string, unknown>);
   const rest: Record<string, unknown> = {};
 
   // The envelope's own keys lead, when the worker wrote them.

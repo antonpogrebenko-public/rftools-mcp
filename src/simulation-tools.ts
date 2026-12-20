@@ -44,6 +44,8 @@ export interface AgentCopy {
   question: string;
   description: string;
   returns: string;
+  /** Free-lane limits no parameter bound can state (terrain's path length, which depends on all four coordinates). */
+  freeLimits?: string[];
   example: { source: 'preset' | 'defaults'; label?: string; arguments: Record<string, unknown> };
 }
 
@@ -661,7 +663,7 @@ export function toolDescriptionFor(jobType: string): string {
         `via inputFiles (inline) or inputPaths (local paths); the server uploads them. ${UPLOAD_NEEDS_KEY}`,
     );
   }
-  const bounds = freeLaneBounds(jobType);
+  const bounds = [...freeLaneBounds(jobType), ...(copy.freeLimits ?? [])];
   if (bounds.length) inputs.push(`Free lane: ${bounds.join('; ')}.`);
   if (schema['x-checks']?.length) inputs.push(`Cross-parameter checks: ${schema['x-checks'].join(', ')}.`);
   inputs.push(

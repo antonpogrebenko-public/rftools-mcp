@@ -190,7 +190,7 @@
         "pro",
         "api"
       ],
-      "timeoutSeconds": 90,
+      "timeoutSeconds": 900,
       "files": false
     }
   }
