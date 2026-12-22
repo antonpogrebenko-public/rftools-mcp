@@ -128,7 +128,7 @@
       "default": 915,
       "x-label": "Frequency",
       "x-unit": "MHz",
-      "x-tooltip": "ITM (Longley-Rice) is defined from 20 MHz to 20 GHz."
+      "x-tooltip": "From 30 MHz to 6 GHz the path loss is ITU-R P.1812's, with trees and buildings. Outside it, ITM's (Longley-Rice), which is defined from 20 MHz to 20 GHz."
     },
     "polarization": {
       "type": "string",
@@ -361,7 +361,7 @@
       ],
       "default": "none",
       "x-label": "Clutter at the receiver",
-      "x-tooltip": "Coverage only. The loss of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
+      "x-tooltip": "Coverage only, and only where ITM gives the path loss: below 30 MHz, above 6 GHz, or with an antenna under 1 m. Elsewhere choose none, since land-cover data already puts trees and buildings on every path. The loss is that of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
       "x-showWhen": {
         "key": "solveMode",
         "value": "coverage"

@@ -98,6 +98,12 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.18.0
+
+- **`simulate_terrain_link_coverage` counts trees and buildings.** From 30 MHz to 6 GHz, with antennas from 1 to 3,000 m above the ground and between 80° S and 80° N, the path loss is Recommendation ITU-R P.1812's over the terrain with ESA WorldCover land cover on it: trees 15 m high, built-up areas 10 m, nothing within 100 m of an antenna. The result's `pathLoss` names the engine, the loss and the land cover, and the budget, the margins and the maps use it. Outside that range the loss is ITM's as before, and `pathLoss.reason` says why. A profile keeps `itm`, now for comparison.
+- **How accurate it is.** Against 6,030 published measurements in Colorado, Virginia and the UK the rms error is 10.4 dB on 3-arc-second terrain and 10.7 dB on 1-arc-second terrain; ITM over bare earth gives 18.2 dB. The figure is for many paths together and does not bound the error on one link.
+- **`clutter` (ITU-R P.2108) is refused where P.1812 gives the loss**, uncharged, since trees and buildings are already on every path. It still applies below 30 MHz, above 6 GHz and with an antenna under 1 m.
+
 ### What changed in 2.17.0
 
 - **`simulate_terrain_link_coverage` maps several sites** with `solveMode: "sites"` (paid keys): 2 to 50 candidates in `sites`, each with its own height, EIRP and pattern or the form's, mapped on one grid out to `radius_km`. The result gives the strongest power from any of them and the strongest site at each point, and each site's covered share at `rxThreshold_dbm`.

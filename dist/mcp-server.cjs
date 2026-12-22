@@ -56909,7 +56909,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.17.0",
+  version: "2.18.0",
   mcpName: "io.github.rftools-io/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
@@ -61004,7 +61004,7 @@ var terrain_link_coverage_default = {
       default: 915,
       "x-label": "Frequency",
       "x-unit": "MHz",
-      "x-tooltip": "ITM (Longley-Rice) is defined from 20 MHz to 20 GHz."
+      "x-tooltip": "From 30 MHz to 6 GHz the path loss is ITU-R P.1812's, with trees and buildings. Outside it, ITM's (Longley-Rice), which is defined from 20 MHz to 20 GHz."
     },
     polarization: {
       type: "string",
@@ -61237,7 +61237,7 @@ var terrain_link_coverage_default = {
       ],
       default: "none",
       "x-label": "Clutter at the receiver",
-      "x-tooltip": "Coverage only. The loss of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
+      "x-tooltip": "Coverage only, and only where ITM gives the path loss: below 30 MHz, above 6 GHz, or with an antenna under 1 m. Elsewhere choose none, since land-cover data already puts trees and buildings on every path. The loss is that of the clutter around each receiver, from ITU-R P.2108, which is statistical and does not place individual buildings. From 30 MHz to 3 GHz every category is modelled. From 3 to 20 GHz, suburban, urban and dense urban are; water or sea and open or rural add nothing beyond the terrain; trees or forest is refused, since no published model covers it there. Below 30 MHz, choose none.",
       "x-showWhen": {
         key: "solveMode",
         value: "coverage"
@@ -64405,9 +64405,9 @@ var agent_copy_default = {
     terrain_link_coverage: {
       slug: "terrain-link-coverage",
       title: "Terrain Link & Coverage Planner",
-      question: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
-      description: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, ITM (Longley-Rice) path loss with its mode and warnings, the link margin against fading and rain, and the area that reaches your threshold.",
-      returns: "Profile: Fresnel clearance, ITM and free-space loss with mode and warnings, received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target (proven or not), ranking.",
+      question: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
+      description: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
+      returns: "Profile: Fresnel clearance, path loss (ITU-R P.1812 with land cover, or ITM), received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target, ranking.",
       freeLimits: [
         "a profile's path from 1 km to 100 km (300 km with a paid key)"
       ],
@@ -65046,7 +65046,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.17.0"
+    version: "2.18.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });
