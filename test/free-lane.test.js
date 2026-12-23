@@ -99,7 +99,7 @@ test('a keyless server still registers every tool', async () => {
 test("terrain's description states the free limits, the path's among them (terrain-link-coverage 6.2)", () => {
   const text = toolDescriptionFor('terrain_link_coverage');
   // The free path limit depends on all four coordinates, so no parameter bound can say it.
-  assert.match(text, /Free lane: [^\n]*a profile's path from 1 km to 100 km \(300 km with a paid key\)/);
+  assert.match(text, /Free lane: [^\n]*a profile's path from 0\.5 km \(1 km where ITM gives the loss\) to 100 km \(300 km with a paid key\)/);
   assert.match(text, /radius_km max 10/);
   assert.match(text, /terrainResolution cannot be 1as without a paid key/);
   assert.match(text, /locationProbability cannot be on without a paid key/);

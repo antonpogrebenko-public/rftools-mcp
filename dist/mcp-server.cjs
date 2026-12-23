@@ -56909,7 +56909,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.18.0",
+  version: "2.19.0",
   mcpName: "io.github.rftools-io/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
@@ -60986,7 +60986,7 @@ var terrain_link_coverage_default = {
       default: 10,
       "x-label": "Coverage radius",
       "x-unit": "km",
-      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first kilometre around the site is not computed.",
+      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first 0.5 km around the site, or 1 km where ITM gives the path loss, is not computed.",
       "x-showWhen": {
         key: "solveMode",
         value: "coverage"
@@ -64409,7 +64409,7 @@ var agent_copy_default = {
       description: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
       returns: "Profile: Fresnel clearance, path loss (ITU-R P.1812 with land cover, or ITM), received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target, ranking.",
       freeLimits: [
-        "a profile's path from 1 km to 100 km (300 km with a paid key)"
+        "a profile's path from 0.5 km (1 km where ITM gives the loss) to 100 km (300 km with a paid key)"
       ],
       example: {
         source: "preset",
@@ -65046,7 +65046,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.18.0"
+    version: "2.19.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });

@@ -110,7 +110,7 @@
       "default": 10,
       "x-label": "Coverage radius",
       "x-unit": "km",
-      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first kilometre around the site is not computed.",
+      "x-tooltip": "Coverage only. Free: up to 10 km, on 3-arc-second terrain. Pro and API: up to 100 km. The first 0.5 km around the site, or 1 km where ITM gives the path loss, is not computed.",
       "x-showWhen": {
         "key": "solveMode",
         "value": "coverage"

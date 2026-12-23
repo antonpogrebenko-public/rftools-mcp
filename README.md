@@ -98,6 +98,12 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.19.0
+
+- **`simulate_terrain_link_coverage` accepts paths from 0.5 km** where ITU-R P.1812 gives the path loss (30 MHz to 6 GHz, antennas from 1 to 3,000 m above the ground, 80° S to 80° N). Elsewhere a path is still at least 1 km. A map's uncomputed ring and the closest target a sites run counts follow the same limits. Between 0.5 and 1 km the rms error is 11.0 dB on 3-arc-second terrain and 10.2 dB on 1-arc-second terrain, against 1,405 UK measurements from 17 m and 25 m masts.
+- **Trees and buildings are ignored within 150 m of an antenna**, 100 m before. On 3-arc-second terrain none of the 6,030 measured paths of 1 km and longer changed. On 1-arc-second terrain (paid keys) 39 % of them show less loss, 8.7 % by more than 3 dB.
+- **A warning above 1 GHz** when trees or buildings stand only that close to an antenna: expect about 8 to 20 dB more loss than computed.
+
 ### What changed in 2.18.0
 
 - **`simulate_terrain_link_coverage` counts trees and buildings.** From 30 MHz to 6 GHz, with antennas from 1 to 3,000 m above the ground and between 80° S and 80° N, the path loss is Recommendation ITU-R P.1812's over the terrain with ESA WorldCover land cover on it: trees 15 m high, built-up areas 10 m, nothing within 100 m of an antenna. The result's `pathLoss` names the engine, the loss and the land cover, and the budget, the margins and the maps use it. Outside that range the loss is ITM's as before, and `pathLoss.reason` says why. A profile keeps `itm`, now for comparison.
