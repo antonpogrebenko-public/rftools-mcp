@@ -10,7 +10,7 @@ Give Claude, Cursor, or any MCP-compatible AI assistant access to validated engi
 
 ## Quick Start
 
-Calculators work with no API key, and so do the simulation tools: without one, a job runs on the free lane. A key raises the limits — sign up at [rftools.io](https://rftools.io) and generate one from your dashboard. The one thing a key is required for is a file: uploading a file needs an API key; set `RFTOOLS_API_KEY`.
+Calculators work with no API key, and so do the simulation tools: without one, a job runs on the free lane. A key raises the limits — sign up at [rftools.io](https://rftools.io) and generate one from your dashboard. Two things need a key: uploading a file, and `solve_calculation`. Set `RFTOOLS_API_KEY`.
 
 ## Setup
 
@@ -22,7 +22,9 @@ A job type that takes a file is the exception. Uploading a file needs an API key
 
 ### With API key
 
-Sign up at [rftools.io](https://rftools.io) and generate an API key from your [dashboard](https://rftools.io/dashboard). Free accounts include 5 simulation runs/month. Pro: 100/month. API tier: 10,000/month. A paid key also unlocks the modes the free lane cannot run: the antenna optimiser and the FDTD `normal` and `fine` meshes.
+Sign up at [rftools.io](https://rftools.io) and generate an API key from your [dashboard](https://rftools.io/dashboard). Every plan includes API calls: Free 5 a month, Pro 100, API 10,000. The free plan also gets 25 calls once, spent after the month's. They are calls, not runs: a simulation submitted with a key is one call, and so is `solve_calculation`. On a Pro or API key a simulation also uses simulation credits. See [pricing](https://rftools.io/pricing/).
+
+A paid key also unlocks the options the free lane cannot run, such as the antenna optimiser and the FDTD `fine` mesh. The table under [The 16 job types](#the-16-job-types) lists them all.
 
 ### Claude Desktop
 
@@ -42,7 +44,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 }
 ```
 
-Omit the `env` block to use calculators only. Restart Claude Desktop after saving.
+Omit the `env` block to run without a key: calculators, and simulations that take no file. Restart Claude Desktop after saving.
 
 ### Claude Code
 
@@ -97,6 +99,10 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 27 tools: six for calculators, one `simulate_*` tool for each of the 16 job
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
+
+### What changed in 2.20.1
+
+- **This README's plan and key statements are correct again.** It counted API calls as simulation runs, said that leaving out the key leaves calculators only, and named an FDTD mesh that no longer exists. It now also names `solve_calculation` as needing a key, the free plan's one-off calls, the credits a paid run uses, and two missing entries in the table of paid options. The tools are unchanged.
 
 ### What changed in 2.20.0
 
@@ -617,9 +623,9 @@ return for the calculator at that value, provenance included.
 
 ### Simulation tools — no API key required unless the job takes a file
 
-Server-side jobs that are too heavy for in-browser computation. Each of the 14 job types is its own tool, `simulate_<name>`, whose input schema is generated from that job type's parameter contract: every parameter typed, with its unit, range, options, default and any free-lane bound stated. A call is checked against that contract before anything is sent, so a wrong parameter name comes back naming the key and the keys that are accepted, and spends no quota.
+Server-side jobs that are too heavy for in-browser computation. Each of the 16 job types is its own tool, `simulate_<name>`, whose input schema is generated from that job type's parameter contract: every parameter typed, with its unit, range, options, default and any free-lane bound stated. A call is checked against that contract before anything is sent, so a wrong parameter name comes back naming the key and the keys that are accepted, and spends no quota.
 
-**Quota:** Free: 5 runs/month · Pro: 100/month · API tier: 10,000/month. Without a key a job that takes no file still runs, on the free lane, and the response says which limits applied. A job that takes a file needs a key — see **Files** below.
+**Quota:** each submission with a key is one API call: Free 5 a month (and 25 more, once), Pro 100, API 10,000. Pro and API runs also use simulation credits. Without a key a job that takes no file still runs, on the free lane, and the response says which limits applied. A job that takes a file needs a key — see **Files** below.
 
 **Waiting:** a `simulate_*` call submits and waits up to `waitSeconds` (default 90, maximum 600), polling immediately — a mode that finishes in a second costs no delay — and reporting progress to hosts that ask for it. On reaching the bound it returns the job id, status, progress and stage; the job keeps running, and `get_simulation_status` and `get_simulation_result` pick it up. `waitSeconds: 0` submits and returns at once.
 
@@ -641,8 +647,8 @@ Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an
 | `simulate_eye_diagram` | `eye_diagram` | Eye Diagram from S-Parameters | 1 × `.s2p` `.s4p` | 120 s | — |
 | `simulate_fdtd_sparam` | `fdtd_sparam` | FDTD Transmission Line Simulator | — | 32400 s | `solveMode: fine` |
 | `simulate_filter_monte_carlo` | `filter_monte_carlo` | RF Filter Monte Carlo Analysis | — | 120 s | `monteCarloIterations` ≤ 1000, `sensitivityMethod: sobol` |
-| `simulate_impedance_field_solver` | `impedance_field_solver` | PCB Impedance Field Solver | — | 300 s | free lane: 8 frequencies, 1,200 unknowns |
-| `simulate_impedance_matching` | `impedance_match` | Broadband Impedance Matching Synthesizer | 0–2 × `.s2p` | 120 s | — |
+| `simulate_impedance_field_solver` | `impedance_field_solver` | PCB Impedance Field Solver | — | 300 s | `solveMode: yield`, `stackup`; free lane: 8 frequencies, 1,200 unknowns |
+| `simulate_impedance_matching` | `impedance_match` | Broadband Impedance Matching Synthesizer | 0–2 × `.s2p` | 120 s | `yieldTrials` ≤ 1000 |
 | `simulate_magnetics_optimizer` | `magnetics_optimizer` | Magnetics & Transformer Design Optimizer | — | 360 s | — |
 | `simulate_pdn_impedance` | `pdn_impedance` | PDN Impedance Analyzer & Decoupling Capacitor Optimizer | — | 360 s | — |
 | `simulate_radar_detection` | `radar_detection` | Radar Detection Performance Monte Carlo | — | 300 s | — |
@@ -652,7 +658,7 @@ Uploading a file needs an API key; set `RFTOOLS_API_KEY`. The service refuses an
 | `simulate_sparam_pipeline` | `sparam_pipeline` | S-Parameter Analysis Pipeline | 1–4 × `.s1p`–`.s4p` | 120 s | — |
 | `simulate_terrain_link_coverage` | `terrain_link_coverage` | Terrain Link & Coverage Planner | — | 1350 s | `solveMode: sites`, `terrainResolution: 1as`, `locationProbability: on`; free lane: `radius_km` max 10, profile paths up to 100 km |
 
-The time budget is the lane's cap, not an estimate: most jobs finish in 15–120 seconds, and queue wait may add more.
+The time budget is a cap, not an estimate. Free runs, with or without a free key, go one at a time in one shared queue, so one may wait for others. Runs on a Pro or API key do not use that queue.
 
 #### `list_simulation_tools`
 
@@ -775,7 +781,7 @@ request and one response.
 AI Agent ←stdio→ rftools-mcp ←HTTPS (key required)→ POST /calculate/solve
 ```
 
-**Simulation tools** run server-side on rftools.io infrastructure (AWS Lambda + SQS + EC2/Fargate workers). Their input schemas are generated at build time from the same parameter contract the website's forms are built from, so a contract change reaches the agent at the next release rather than through a hand-edited string. The server validates the call, uploads any files, submits the job, polls it within the wait bound while reporting progress, and returns a summarised result with a link to the whole payload.
+**Simulation tools** run server-side, on rftools.io's own workers. Their input schemas are generated at build time from the same parameter contract the website's forms are built from, so a contract change reaches the agent at the next release rather than through a hand-edited string. The server validates the call, uploads any files, submits the job, polls it within the wait bound while reporting progress, and returns a summarised result with a link to the whole payload.
 
 ```
 AI Agent ←stdio→ rftools-mcp ←HTTPS (key optional)→ rftools.io API → SQS → worker
