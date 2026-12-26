@@ -303,7 +303,7 @@
       "title": "Terrain Link & Coverage Planner",
       "question": "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
       "description": "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
-      "returns": "Profile: Fresnel clearance, path loss (ITU-R P.1812 with land cover, or ITM), received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target, ranking.",
+      "returns": "Profile: verdict, obstacle, clearance heights, path loss (P.1812 with land cover, or ITM), power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites for a target, ranking.",
       "freeLimits": [
         "a profile's path from 0.5 km (1 km where ITM gives the loss) to 100 km (300 km with a paid key)"
       ],

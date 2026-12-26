@@ -98,6 +98,12 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 types, and five for the job lifecycle; plus the site's reference tables as
 resources.
 
+### What changed in 2.20.0
+
+- **`simulate_terrain_link_coverage` profiles come with an answer.** The result's new `answer` block holds the `verdict` (likely, uncertain or unlikely to work, once you give a transmit power and a receiver sensitivity), the `obstacle` that sets the least clearance (ground, trees or buildings, with its height and place), and the clearance heights: the lowest antenna heights that keep 60 % of the first Fresnel zone free, for each end alone and for both raised together, with trees and buildings and over bare ground, and the heights for line of sight alone.
+- **The verdict is judged against the measured error of the path loss**, 10.2 to 11.0 dB rms by terrain resolution and path length. Over sea, above 6 GHz and wherever else that error was not measured, it says so and is never "likely". A clearance height keeps the path clear; it does not mean that the link works.
+- **The default summary keeps `answer` whole.** `clearance` is unchanged: it is still the clearance over bare ground.
+
 ### What changed in 2.19.0
 
 - **`simulate_terrain_link_coverage` accepts paths from 0.5 km** where ITU-R P.1812 gives the path loss (30 MHz to 6 GHz, antennas from 1 to 3,000 m above the ground, 80° S to 80° N). Elsewhere a path is still at least 1 km. A map's uncomputed ring and the closest target a sites run counts follow the same limits. Between 0.5 and 1 km the rms error is 11.0 dB on 3-arc-second terrain and 10.2 dB on 1-arc-second terrain, against 1,405 UK measurements from 17 m and 25 m masts.

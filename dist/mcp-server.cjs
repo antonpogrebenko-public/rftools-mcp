@@ -56909,7 +56909,7 @@ function getCalculatorsByCategory(category) {
 // ../rftools-mcp/package.json
 var package_default = {
   name: "rftools-mcp",
-  version: "2.19.0",
+  version: "2.20.0",
   mcpName: "io.github.rftools-io/rftools",
   type: "module",
   description: "MCP server for rftools.io — 259 RF & electronics calculators for AI agents via the MCP",
@@ -61023,6 +61023,7 @@ var terrain_link_coverage_default = {
       ],
       default: "3as",
       "x-label": "Terrain resolution",
+      "x-tooltip": "How finely the ground is read. 1 arc-second shows it in more detail but does not make the path loss more accurate: against 6,030 measurements on paths over 1 km, the rms error was 10.4 dB at 3 arc-seconds and 10.7 dB at 1.",
       "x-paidOnly": [
         "1as"
       ]
@@ -63906,6 +63907,7 @@ var HEADLINE_KEYS = /* @__PURE__ */ new Set([
   // The answer of a terrain sites run: the chosen set, its standing and the solver.
   "selection"
 ]);
+var WHOLE_KEYS = ["provenance", "answer"];
 var DEFAULTS = {
   maxSeries: 50,
   maxSeriesChars: 2048,
@@ -64085,16 +64087,17 @@ function summariseResult(payload, opts = {}) {
     if (source[key] !== void 0) rest[key] = reduce(source[key], maxSeries, maxSeriesChars);
   }
   for (const [k, v] of Object.entries(source)) {
-    if (k in rest || k === "provenance") continue;
+    if (k in rest || WHOLE_KEYS.includes(k)) continue;
     rest[k] = isScalar(v) ? v : reduce(v, maxSeries, maxSeriesChars);
   }
   const { elided, truncated } = enforceBudget(rest, budget);
-  if (source.provenance === void 0) return { value: rest, elided, truncated };
+  const whole = WHOLE_KEYS.filter((k) => source[k] !== void 0);
+  if (whole.length === 0) return { value: rest, elided, truncated };
   const value = {};
   for (const key of ["summary", "warnings"]) {
     if (key in rest) value[key] = rest[key];
   }
-  value.provenance = source.provenance;
+  for (const key of whole) value[key] = source[key];
   for (const [k, v] of Object.entries(rest)) {
     if (!(k in value)) value[k] = v;
   }
@@ -64407,7 +64410,7 @@ var agent_copy_default = {
       title: "Terrain Link & Coverage Planner",
       question: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
       description: "Check a radio path over real terrain, or map the coverage of one site or several: the ground profile with its Fresnel zone, the path loss over hills, trees and buildings (ITU-R P.1812, with ITM beside it), the link margin against fading and rain, and the area that reaches your threshold.",
-      returns: "Profile: Fresnel clearance, path loss (ITU-R P.1812 with land cover, or ITM), received power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites covering a target, ranking.",
+      returns: "Profile: verdict, obstacle, clearance heights, path loss (P.1812 with land cover, or ITM), power and margins; coverage: share and area over threshold, median and peak power, power grid (location probability, paid); sites (paid): power and best-site grids, site shares, fewest sites for a target, ranking.",
       freeLimits: [
         "a profile's path from 0.5 km (1 km where ITM gives the loss) to 100 km (300 km with a paid key)"
       ],
@@ -65046,7 +65049,7 @@ function createServer() {
   assertContractConsistent();
   const server = new import_mcp2.McpServer({
     name: "rftools",
-    version: "2.19.0"
+    version: "2.20.0"
   });
   const api = new RftoolsApi();
   registerCalculatorTools(server, { api, engineVersion: ENGINE_VERSION });

@@ -274,6 +274,20 @@ test('a sites result summarises with the chosen set and its standing, without th
   assert.ok(!text.includes(payload.coverage.bestServer.data.slice(0, 64)));
 });
 
+// A terrain profile (openspec terrain-clearance-answer): the verdict, the obstacle and the clearance
+// heights are what the caller asked for, so they stay whole, beside the budget the rest shares.
+test('a terrain profile summarises with its whole answer', () => {
+  const payload = JSON.parse(readFileSync(fileURLToPath(new URL('./fixtures/terrain-profile-answer.json', import.meta.url)), 'utf8'));
+  const { value } = summariseResult(payload);
+  const text = JSON.stringify(value);
+  assert.ok(text.length < 9000, `summary is ${text.length} characters`);
+  assert.deepEqual(value.answer, payload.answer);
+  assert.equal(value.pathLoss.engine, 'p1812');
+  assert.equal(value.path.tx.antenna_m, 30);
+  assert.equal(value.summary.marginAtTarget_db, payload.summary.marginAtTarget_db);
+  assert.ok(!Array.isArray(value.profile?.terrain_m));
+});
+
 test('a heavy path that does not resolve is ignored', () => {
   const { value } = summariseResult({ summary: { a: 1 }, heavy: ['nowhere.data', 'summary.a.b'], x: 2 });
   assert.deepEqual(value.summary, { a: 1 });

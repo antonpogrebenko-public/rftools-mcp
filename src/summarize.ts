@@ -25,6 +25,14 @@ const HEADLINE_KEYS = new Set([
   'selection',
 ]);
 
+/**
+ * Whole beside the budget, as `provenance` is: a terrain profile's `answer`
+ * (openspec terrain-clearance-answer), the verdict, what blocks the path and
+ * the clearance heights. It is 2.5 kB of nested figures, so inside the budget
+ * it was the first block to go, or took the path loss's place.
+ */
+const WHOLE_KEYS = ['provenance', 'answer'] as const;
+
 export interface SummariseOptions {
   /** Arrays longer than this are described rather than listed. */
   maxSeries?: number;
@@ -330,21 +338,22 @@ export function summariseResult(payload: unknown, opts: SummariseOptions = {}): 
   for (const key of ['summary', 'warnings'] as const) {
     if (source[key] !== undefined) rest[key] = reduce(source[key], maxSeries, maxSeriesChars);
   }
-  // Then every other key but provenance: scalars verbatim, containers described.
+  // Then every other key but those kept whole: scalars verbatim, containers described.
   for (const [k, v] of Object.entries(source)) {
-    if (k in rest || k === 'provenance') continue;
+    if (k in rest || (WHOLE_KEYS as readonly string[]).includes(k)) continue;
     rest[k] = isScalar(v) ? v : reduce(v, maxSeries, maxSeriesChars);
   }
 
   const { elided, truncated } = enforceBudget(rest, budget);
-  if (source.provenance === undefined) return { value: rest, elided, truncated };
+  const whole = WHOLE_KEYS.filter((k) => source[k] !== undefined);
+  if (whole.length === 0) return { value: rest, elided, truncated };
 
-  // Provenance goes back in its place, after summary and warnings, whole.
+  // The whole keys go back in their place, after summary and warnings.
   const value: Record<string, unknown> = {};
   for (const key of ['summary', 'warnings'] as const) {
     if (key in rest) value[key] = rest[key];
   }
-  value.provenance = source.provenance;
+  for (const key of whole) value[key] = source[key];
   for (const [k, v] of Object.entries(rest)) {
     if (!(k in value)) value[k] = v;
   }

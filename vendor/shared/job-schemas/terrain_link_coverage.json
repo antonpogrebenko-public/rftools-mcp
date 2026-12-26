@@ -147,6 +147,7 @@
       ],
       "default": "3as",
       "x-label": "Terrain resolution",
+      "x-tooltip": "How finely the ground is read. 1 arc-second shows it in more detail but does not make the path loss more accurate: against 6,030 measurements on paths over 1 km, the rms error was 10.4 dB at 3 arc-seconds and 10.7 dB at 1.",
       "x-paidOnly": [
         "1as"
       ]
